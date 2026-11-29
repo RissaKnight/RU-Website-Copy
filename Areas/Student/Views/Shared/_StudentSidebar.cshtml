@@ -1,0 +1,64 @@
+﻿@model RU_ASP_Semester_Project.Areas.Student.Models.StudentSidebarViewModel
+@{
+    // Each page sets ViewData["ActivePage"] = "Dashboard" / "Profile" / "Courses" / "Grades" / "AcademicPlan" / "Announcements"
+    var active = ViewData["ActivePage"] as string ?? "";
+    string Cls(string page) => page == active ? "sp-nav-link active" : "sp-nav-link";
+}
+
+<aside class="sp-sidebar">
+
+    <!-- PROFILE CARD -->
+    <div class="sp-sidebar-top">
+        <div class="sp-avatar">@Model.Initials</div>
+        <h3>@Model.FullName</h3>
+        <p>@Model.ProgramName</p>
+    </div>
+
+    <dl class="sp-sidebar-info">
+        <div><dt>Student ID</dt><dd>@Model.StudentNumber</dd></div>
+        <div><dt>Class</dt><dd>@Model.ClassStanding</dd></div>
+        <div><dt>Advisor</dt><dd>@Model.AdvisorName</dd></div>
+        <div><dt>Term</dt><dd>@Model.CurrentTerm</dd></div>
+    </dl>
+
+    <!-- PORTAL NAVIGATION -->
+    <nav aria-label="Student portal">
+        <ul class="sp-nav">
+            <li>
+                <a class="@Cls("Dashboard")" asp-area="Student" asp-controller="StudentHome" asp-action="Index">
+                    <span class="sp-nav-icon sp-bg-purple">◆</span>Dashboard
+                </a>
+            </li>
+            <li>
+                <a class="@Cls("Profile")" asp-area="Student" asp-controller="Profile" asp-action="Index">
+                    <span class="sp-nav-icon sp-bg-orange">P</span>My Profile
+                </a>
+            </li>
+            <li>
+                <a class="@Cls("Courses")" asp-area="Student" asp-controller="Courses" asp-action="Index">
+                    <span class="sp-nav-icon sp-bg-green">C</span>My Courses
+                </a>
+            </li>
+            <li>
+                <a class="@Cls("Grades")" asp-area="Student" asp-controller="Grades" asp-action="Index">
+                    <span class="sp-nav-icon sp-bg-purple">G</span>Grades &amp; GPA
+                </a>
+            </li>
+            <li>
+                <a class="@Cls("AcademicPlan")" asp-area="Student" asp-controller="AcademicPlan" asp-action="Index">
+                    <span class="sp-nav-icon sp-bg-deep">A</span>Academic Plan
+                </a>
+            </li>
+            <li>
+                <a class="@Cls("Announcements")" asp-area="Student" asp-controller="Announcements" asp-action="Index">
+                    <span class="sp-nav-icon sp-bg-blue">!</span>Announcements
+                    @if (Model.UnreadAnnouncements > 0)
+                    {
+                        <span class="sp-nav-count">@Model.UnreadAnnouncements</span>
+                    }
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+</aside>
