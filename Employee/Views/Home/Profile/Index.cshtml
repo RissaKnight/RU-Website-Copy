@@ -1,0 +1,63 @@
+﻿@model RU_ASP_Semester_Project.Models.Employee
+
+@{
+    Layout = "~/Areas/Employee/Views/Shared/_EmployeeLayout.cshtml";
+    ViewData["Title"] = "My Profile";
+}
+
+<div class="student-dashboard">
+    <div class="student-dashboard-heading">
+        <h1>My Profile</h1>
+        <p>View your employee information.</p>
+    </div>
+
+    <div class="student-dashboard-content">
+        <div class="student-dashboard-card">
+            <h2>Personal Information</h2>
+
+            <p>
+                <strong>First Name:</strong>
+                @Model.FirstName
+            </p>
+
+            <p>
+                <strong>Last Name:</strong>
+                @(Model.LastName ?? "Not provided")
+            </p>
+
+            <p>
+                <strong>Date of Birth:</strong>
+                @Model.DateOfBirth.ToString("MMMM dd, yyyy")
+            </p>
+
+            <p>
+                <strong>Email:</strong>
+                @(Model.Email ?? "Not provided")
+            </p>
+
+            <p>
+                <strong>Phone Number:</strong>
+                @(Model.PhoneNumber ?? "Not provided")
+            </p>
+        </div>
+
+        <div class="student-dashboard-card">
+            <h2>Employment Information</h2>
+
+            <p>
+                <strong>Job Title:</strong>
+                @(Model.JobTitle ?? "Not provided")
+            </p>
+
+            <p>
+                <strong>Department:</strong>
+                @(Model.Department?.DepartmentName ?? "Not assigned")
+            </p>
+
+            <p>
+                <strong>Program:</strong>
+                @(Model.Program ?? "Not provided")
+            </p>
+        </div>
+    </div>
+</div>
