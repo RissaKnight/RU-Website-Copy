@@ -1,5 +1,202 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
+﻿@using RU_ASP_Semester_Project.Areas.Student.Models
+@model StudentDashboardViewModel
 @{
+    ViewData["Title"] = "Student Dashboard";
+    ViewData["ActivePage"] = "Dashboard";
 }
+
+<link rel="stylesheet" href="~/css/studentportal.css" asp-append-version="true" />
+
+<div class="student-portal">
+    <div class="sp-container sp-layout">
+
+        <!-- LEFT: PROFILE + PORTAL NAVIGATION -->
+        <partial name="~/Areas/Student/Views/Shared/_StudentSidebar.cshtml" model="Model.Sidebar" />
+
+        <!-- RIGHT: DASHBOARD CONTENT -->
+        <div class="sp-main">
+
+            <!-- PAGE HEADING -->
+            <div class="sp-page-head">
+                <div>
+                    <h1>Welcome back, @Model.FirstName!</h1>
+                    <p>@Model.TodayLabel</p>
+                </div>
+                <a class="sp-btn sp-btn-orange" asp-area="Student" asp-controller="AcademicPlan" asp-action="Index">
+                    Plan Next Term
+                </a>
+            </div>
+
+            <!-- KPI CARDS -->
+            <section class="sp-kpis">
+                <div class="sp-kpi sp-top-purple">
+                    <div class="sp-kpi-value">@Model.CumulativeGpa.ToString("0.00")</div>
+                    <div class="sp-kpi-label">Cumulative GPA</div>
+                    @if (Model.GpaChange is decimal change)
+                    {
+                        <div class="sp-kpi-note @(change >= 0 ? "sp-up" : "sp-down")">
+                            @(change >= 0 ? "▲" : "▼") @Math.Abs(change).ToString("0.00") from last term
+                        </div>
+                    }
+                </div>
+
+                <div class="sp-kpi sp-top-orange">
+                    <div class="sp-kpi-value">@Model.CurrentCredits</div>
+                    <div class="sp-kpi-label">Credits This Term</div>
+                    <div class="sp-kpi-note">@Model.CurrentCourseCount courses enrolled</div>
+                </div>
+
+                <div class="sp-kpi sp-top-green">
+                    <div class="sp-kpi-value">@Model.CreditsEarned<small> / @Model.CreditsRequired</small></div>
+                    <div class="sp-kpi-label">Degree Progress</div>
+                    <div class="sp-bar" role="progressbar" aria-valuenow="@Model.DegreeProgressPercent" aria-valuemin="0" aria-valuemax="100">
+                        <i style="width:@(Model.DegreeProgressPercent)%"></i>
+                    </div>
+                </div>
+
+                <div class="sp-kpi sp-top-blue">
+                    <div class="sp-kpi-value">@Model.NewAnnouncementCount</div>
+                    <div class="sp-kpi-label">New Announcements</div>
+                    @if (Model.ImportantAnnouncementCount > 0)
+                    {
+                        <div class="sp-kpi-note sp-alert">@Model.ImportantAnnouncementCount marked important</div>
+                    }
+                </div>
+            </section>
+
+            <!-- WEEKLY SCHEDULE + ANNOUNCEMENTS -->
+            <section class="sp-grid sp-grid-wide">
+
+                <div class="sp-card">
+                    <div class="sp-card-head sp-bg-orange">
+                        <h2>This Week's Classes</h2>
+                        <a asp-area="Student" asp-controller="Courses" asp-action="Index">All Courses →</a>
+                    </div>
+                    <div class="sp-card-body">
+                        <div class="sp-week">
+                            @foreach (var day in Model.Week)
+                            {
+                                <div class="sp-day @(day.IsToday ? "today" : "")">
+                                    <div class="sp-day-name">@day.DayName@(day.IsToday ? " · Today" : "")</div>
+                                    @foreach (var c in day.Classes)
+                                    {
+                                        <div class="sp-class sp-color-@c.ColorIndex">
+                                            <strong>@c.CourseCode</strong>
+                                            @c.TimeRange<br />@c.Room
+                                        </div>
+                                    }
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sp-card">
+                    <div class="sp-card-head sp-bg-green">
+                        <h2>Announcements</h2>
+                        <a asp-area="Student" asp-controller="Announcements" asp-action="Index">View All →</a>
+                    </div>
+                    <div class="sp-card-body">
+                        @if (!Model.Announcements.Any())
+                        {
+                            <p class="sp-empty">No announcements right now.</p>
+                        }
+                        @foreach (var a in Model.Announcements)
+                        {
+                            <div class="sp-announcement">
+                                <div class="sp-meta">@a.PublishedDate.ToString("MMM d", System.Globalization.CultureInfo.GetCultureInfo("en-US")) · @a.Source</div>
+                                <h3>
+                                    @if (a.IsImportant)
+                                    {
+                                        <span class="sp-tag sp-tag-important">Important</span>
+                                    }
+                                    else if (a.IsNew)
+                                    {
+                                        <span class="sp-tag sp-tag-new">New</span>
+                                    }
+                                    @a.Title
+                                </h3>
+                                <p>@a.Summary</p>
+                            </div>
+                        }
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- RECENT GRADES + ACADEMIC PLAN -->
+            <section class="sp-grid sp-grid-half">
+
+                <div class="sp-card">
+                    <div class="sp-card-head sp-bg-purple">
+                        <h2>Recent Grades</h2>
+                        <a asp-area="Student" asp-controller="Grades" asp-action="Index">All Grades →</a>
+                    </div>
+                    <div class="sp-card-body">
+                        @foreach (var g in Model.RecentGrades)
+                        {
+                            <div class="sp-row">
+                                <div>
+                                    <strong>@g.CourseCode</strong>
+                                    <span>@g.CourseTitle</span>
+                                </div>
+                                @if (g.LetterGrade is null)
+                                {
+                                    <span class="sp-badge sp-badge-ghost" title="In progress">IP</span>
+                                }
+                                else
+                                {
+                                    <span class="sp-badge">@g.LetterGrade</span>
+                                }
+                            </div>
+                        }
+                    </div>
+                </div>
+
+                <div class="sp-card">
+                    <div class="sp-card-head sp-bg-deep">
+                        <h2>Academic Plan</h2>
+                        <a asp-area="Student" asp-controller="AcademicPlan" asp-action="Index">View Plan →</a>
+                    </div>
+                    <div class="sp-card-body">
+                        <div class="sp-row sp-row-plain">
+                            <div>
+                                <strong>Degree Progress</strong>
+                                <span>@Model.Sidebar.ProgramName</span>
+                            </div>
+                            <span class="sp-plan-total">@Model.CreditsEarned / @Model.CreditsRequired cr</span>
+                        </div>
+                        <div class="sp-bar sp-bar-lg">
+                            <i style="width:@(Model.DegreeProgressPercent)%"></i>
+                        </div>
+
+                        <ol class="sp-timeline">
+                            @foreach (var t in Model.PlanTerms)
+                            {
+                                var cls = t.Status switch
+                                {
+                                    PlanTermStatus.Completed => "done",
+                                    PlanTermStatus.Current => "now",
+                                    _ => ""
+                                };
+                                var note = t.Status switch
+                                {
+                                    PlanTermStatus.Current => $"{t.Credits} cr · now",
+                                    PlanTermStatus.Planned => $"{t.Credits} cr planned",
+                                    _ => $"{t.Credits} cr"
+                                };
+                                <li class="sp-term @cls">
+                                    <span class="sp-dot"></span>
+                                    <strong>@t.TermName</strong>
+                                    <span>@note</span>
+                                </li>
+                            }
+                        </ol>
+                    </div>
+                </div>
+
+            </section>
+
+        </div>
+    </div>
+</div>
