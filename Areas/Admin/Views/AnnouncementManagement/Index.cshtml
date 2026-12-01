@@ -1,0 +1,108 @@
+﻿@model IEnumerable<RU_ASP_Semester_Project.Models.Announcement>
+
+@{
+    ViewData["Title"] = "Pending Announcements";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+
+}
+
+<div class="admin-announcement-page">
+
+    <h1>Pending Announcements</h1>
+
+    <p>
+        Review announcements submitted by students and employees.
+    </p>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Success"]
+        </div>
+    }
+
+    <div class="admin-announcement-links">
+        <a asp-area="Admin"
+           asp-controller="AnnouncementManagement"
+           asp-action="Approved">
+            View Approved Announcements
+        </a>
+    </div>
+
+    @if (Model != null && Model.Any())
+    {
+        @foreach (var announcement in Model)
+        {
+            <div class="admin-announcement-card">
+
+                <h3>
+                    <a asp-area="Admin"
+                       asp-controller="AnnouncementManagement"
+                       asp-action="Details"
+                       asp-route-id="@announcement.AnnouncementId">
+                        @announcement.Title
+                    </a>
+                </h3>
+                <p>@announcement.Content</p>
+
+                <div class="admin-announcement-details">
+                    <p>
+                        Submitted By: @announcement.SubmittedBy
+                    </p>
+
+                    <p>
+                        Submitted Date:
+                        @announcement.SubmittedDate?.ToString("MMMM dd, yyyy")
+                    </p>
+                </div>
+
+                <div class="admin-announcement-actions">
+
+                    <form asp-area="Admin"
+                          asp-controller="AnnouncementManagement"
+                          asp-action="Approve"
+                          method="post">
+
+                        @Html.AntiForgeryToken()
+
+                        <input type="hidden"
+                               name="id"
+                               value="@announcement.AnnouncementId" />
+
+                        <button type="submit">
+                            Approve
+                        </button>
+
+                    </form>
+
+                    <form asp-area="Admin"
+                          asp-controller="AnnouncementManagement"
+                          asp-action="Reject"
+                          method="post">
+
+                        @Html.AntiForgeryToken()
+
+                        <input type="hidden"
+                               name="id"
+                               value="@announcement.AnnouncementId" />
+
+                        <button type="submit">
+                            Reject
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+        }
+    }
+    else
+    {
+        <div class="admin-announcement-empty">
+            <h3>No Pending Announcements</h3>
+            <p>There are currently no announcements waiting for review.</p>
+        </div>
+    }
+
+</div>

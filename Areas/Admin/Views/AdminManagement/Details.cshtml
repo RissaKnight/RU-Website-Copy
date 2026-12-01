@@ -1,0 +1,79 @@
+﻿@model RU_ASP_Semester_Project.Models.Admin
+
+@{
+    ViewData["Title"] = "Administrator Details";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="admin-page">
+
+    <div class="admin-page-header">
+        <h1>Administrator Details</h1>
+        <p>View complete administrator information.</p>
+    </div>
+
+    <div class="admin-section">
+
+        <h2>Administrator Information</h2>
+
+        <table class="table table-bordered">
+
+            <tr>
+                <th>Administrator ID</th>
+                <td>@Model.AdminId</td>
+            </tr>
+
+            <tr>
+                <th>First Name</th>
+                <td>@Model.FirstName</td>
+            </tr>
+
+            <tr>
+                <th>Last Name</th>
+                <td>@Model.LastName</td>
+            </tr>
+
+            <tr>
+                <th>Date of Birth</th>
+                <td>@Model.DateOfBirth.ToString("MM/dd/yyyy")</td>
+            </tr>
+
+            <tr>
+                <th>Email</th>
+                <td>@Model.Email</td>
+            </tr>
+
+            <tr>
+                <th>Phone Number</th>
+                <td>@Model.PhoneNumber</td>
+            </tr>
+
+            <tr>
+                <th>Job Title</th>
+                <td>@Model.JobTitle</td>
+            </tr>
+
+        </table>
+
+        <div class="mt-4">
+
+            <a asp-area="Admin"
+               asp-controller="AdminManagement"
+               asp-action="Edit"
+               asp-route-id="@Model.AdminId"
+               class="btn btn-primary">
+                Edit Administrator
+            </a>
+
+            <a asp-area="Admin"
+               asp-controller="AdminManagement"
+               asp-action="Index"
+               class="btn btn-secondary">
+                Back to Administrators
+            </a>
+
+        </div>
+
+    </div>
+
+</div>

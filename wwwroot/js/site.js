@@ -55,6 +55,23 @@ document.addEventListener("DOMContentLoaded", function () {
 
         });
     }
+
+    // Slider arrow buttons
+    const previousButton = document.getElementById("prevSlide");
+    const nextButton = document.getElementById("nextSlide");
+
+    if (previousButton) {
+        previousButton.addEventListener("click", function () {
+            changeSlide(-1);
+        });
+    }
+
+    if (nextButton) {
+        nextButton.addEventListener("click", function () {
+            changeSlide(1);
+        });
+    }
+
 });
 
 //Slider for Events handler

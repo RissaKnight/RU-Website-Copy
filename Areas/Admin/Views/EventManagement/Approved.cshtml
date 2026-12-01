@@ -1,0 +1,88 @@
+﻿@model IEnumerable<RU_ASP_Semester_Project.Models.Event>
+
+@{
+    ViewData["Title"] = "Approved Events";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+
+}
+
+<div class="admin-announcement-page">
+
+    <h1>Approved Events</h1>
+
+    <p>These events have been approved and are waiting to be published.</p>
+
+    <div class="admin-announcement-card">
+
+        @if (Model != null && Model.Any())
+        {
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Event Name</th>
+                        <th>Event Date</th>
+                        <th>Location</th>
+                        <th>Approved By</th>
+                        <th>Approval Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var campusEvent in Model)
+                    {
+                        <tr>
+                            <td>@campusEvent.EventName</td>
+
+                            <td>
+                                @campusEvent.StartTime.ToString("MMM dd, yyyy")
+                            </td>
+
+                            <td>
+                                @(campusEvent.EventLocation?.LocationName ?? "Not specified")
+                            </td>
+
+                            <td>
+                                @(campusEvent.ApprovedBy ?? "Unknown")
+                            </td>
+
+                            <td>
+                                @(campusEvent.ApprovedDate?.ToString("MMM dd, yyyy") ?? "Not available")
+                            </td>
+
+                            <td>
+                                <a asp-area="Admin"
+                                   asp-controller="EventManagement"
+                                   asp-action="Details"
+                                   asp-route-id="@campusEvent.EventId">
+                                    Review
+                                </a>
+
+                                <form asp-area="Admin"
+                                      asp-controller="EventManagement"
+                                      asp-action="Publish"
+                                      asp-route-id="@campusEvent.EventId"
+                                      method="post"
+                                      style="display:inline;">
+
+                                    <button type="submit">
+                                        Publish
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+        else
+        {
+            <div class="events-empty">
+                <h2>No Approved Events</h2>
+                <p>There are currently no approved events waiting to be published.</p>
+            </div>
+        }
+
+    </div>
+
+</div>

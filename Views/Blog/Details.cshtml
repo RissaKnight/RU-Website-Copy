@@ -1,0 +1,88 @@
+﻿@model RU_ASP_Semester_Project.Models.Blog
+
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<div class="announcement-page">
+
+    <!-- PAGE HEADER -->
+    <div class="announcement-page-header">
+
+        <div>
+
+            <!-- BREADCRUMB -->
+            <div class="blog-breadcrumb">
+
+                <a asp-controller="Home"
+                   asp-action="Index">
+                    Rockford.edu
+                </a>
+                /
+                <a asp-controller="Blog"
+                   asp-action="Index">
+                    Campus Blog
+                </a>
+
+                / @Model.Title
+
+            </div>
+
+            <h1>@Model.Title</h1>
+
+            @if (Model.PublishedDate.HasValue)
+            {
+                <p>
+                    Published:
+                    @Model.PublishedDate.Value.ToString("MMMM dd, yyyy")
+                </p>
+            }
+
+        </div>
+
+    </div>
+
+    <!-- FULL BLOG POST -->
+    <div class="announcement-list">
+
+        <article class="announcement">
+
+            <!-- AUTHOR -->
+            @if (!string.IsNullOrWhiteSpace(Model.Author))
+            {
+                <p class="blog-author">
+                    By @Model.Author
+                </p>
+            }
+
+            <!-- BLOG IMAGE -->
+            @if (!string.IsNullOrWhiteSpace(Model.ImageUrl))
+            {
+                <img src="@Model.ImageUrl"
+                     alt="@Model.Title"
+                     class="blog-image" />
+            }
+
+            <!-- FULL BLOG CONTENT -->
+            <div class="blog-full-content">
+
+                @Model.Content
+
+            </div>
+
+            <!-- BACK TO BLOG -->
+            <div class="blog-details-footer">
+
+                <a asp-controller="Blog"
+                   asp-action="Index"
+                   class="blog-read-more">
+                    ← Back to Campus Blog
+                </a>
+
+            </div>
+
+        </article>
+
+    </div>
+
+</div>

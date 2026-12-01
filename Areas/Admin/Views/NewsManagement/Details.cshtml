@@ -1,0 +1,145 @@
+﻿@model RU_ASP_Semester_Project.Models.News
+
+@{
+    ViewData["Title"] = "Review News";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+
+}
+
+<div class="admin-announcement-page">
+
+    <a asp-area="Admin"
+       asp-controller="NewsManagement"
+       asp-action="Index">
+        ← Back to Pending News
+    </a>
+
+    <h1>Review News</h1>
+
+    <div class="admin-announcement-card">
+
+        <h2>@Model.Title</h2>
+
+        <div class="admin-announcement-details">
+
+            <p>
+                Author: @Model.Author
+            </p>
+
+            <p>
+                Submitted By: @Model.SubmittedBy
+            </p>
+
+            <p>
+                Submitted Date:
+                @Model.SubmittedDate?.ToString("MMMM dd, yyyy")
+            </p>
+
+            <p>
+                Approved By:
+                @(Model.ApprovedBy ?? "Not approved")
+            </p>
+
+            <p>
+                Approved Date:
+                @(Model.ApprovedDate?.ToString("MMMM dd, yyyy") ?? "Not approved")
+            </p>
+
+            <p>
+                Status: @Model.Status
+            </p>
+
+            @if (Model.IsPublished)
+            {
+                <p>
+                    Published Date:
+                    @Model.PublishedDate?.ToString("MMMM dd, yyyy")
+                </p>
+            }
+
+        </div>
+
+        @if (!string.IsNullOrEmpty(Model.NewsImagePath))
+        {
+            <img src="@Model.NewsImagePath"
+                 alt="@Model.Title"
+                 class="news-image" />
+        }
+
+        <hr />
+
+        <h3>News Article Details</h3>
+
+        <p>@Model.Content</p>
+
+        <div class="admin-announcement-actions">
+
+            <a asp-area="Admin"
+               asp-controller="NewsManagement"
+               asp-action="Edit"
+               asp-route-id="@Model.NewsId">
+                Edit News
+            </a>
+
+            @if (Model.Status == "Pending")
+            {
+                <form asp-area="Admin"
+                      asp-controller="NewsManagement"
+                      asp-action="Approve"
+                      method="post">
+
+                    @Html.AntiForgeryToken()
+
+                    <input type="hidden"
+                           name="id"
+                           value="@Model.NewsId" />
+
+                    <button type="submit">
+                        Approve
+                    </button>
+
+                </form>
+
+                <form asp-area="Admin"
+                      asp-controller="NewsManagement"
+                      asp-action="Reject"
+                      method="post">
+
+                    @Html.AntiForgeryToken()
+
+                    <input type="hidden"
+                           name="id"
+                           value="@Model.NewsId" />
+
+                    <button type="submit">
+                        Reject
+                    </button>
+
+                </form>
+            }
+
+            @if (Model.Status == "Approved" && !Model.IsPublished)
+            {
+                <form asp-area="Admin"
+                      asp-controller="NewsManagement"
+                      asp-action="Publish"
+                      method="post">
+
+                    @Html.AntiForgeryToken()
+
+                    <input type="hidden"
+                           name="id"
+                           value="@Model.NewsId" />
+
+                    <button type="submit">
+                        Publish News
+                    </button>
+
+                </form>
+            }
+
+        </div>
+
+    </div>
+
+</div>

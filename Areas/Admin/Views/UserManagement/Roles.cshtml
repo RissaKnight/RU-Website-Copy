@@ -1,0 +1,88 @@
+﻿@model List<Microsoft.AspNetCore.Identity.IdentityUser>
+
+@{
+    ViewData["Title"] = "Role Management";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+
+    var userRoles = ViewBag.UserRoles as Dictionary<string, string>;
+    var availableRoles = ViewBag.AvailableRoles as string[];
+}
+
+<div class="container-fluid">
+    <h2>Role Management</h2>
+    <p>Assign a role to each user account.</p>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["SuccessMessage"]
+        </div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["ErrorMessage"]
+        </div>
+    }
+
+    <a asp-area="Admin"
+       asp-controller="UserManagement"
+       asp-action="Index"
+       class="btn btn-secondary mb-3">
+        Back to User Accounts
+    </a>
+
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>Email</th>
+                <th>Current Role</th>
+                <th>Change Role</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var user in Model)
+            {
+                var currentRole = userRoles != null &&
+                    userRoles.ContainsKey(user.Id)
+                    ? userRoles[user.Id]
+                    : "";
+
+                <tr>
+                    <td>@user.Email</td>
+                    <td>@(string.IsNullOrEmpty(currentRole) ? "No Role" : currentRole)</td>
+                    <td>
+                        <form asp-area="Admin"
+                              asp-controller="UserManagement"
+                              asp-action="UpdateRole"
+                              method="post"
+                              class="d-flex gap-2">
+
+                            @Html.AntiForgeryToken()
+
+                            <input type="hidden"
+                                   name="userId"
+                                   value="@user.Id" />
+
+                            <select name="role" class="form-select">
+                                @foreach (var role in availableRoles ?? Array.Empty<string>())
+                                {
+                                    <option value="@role"
+                                            selected="@(currentRole == role)">
+                                        @role
+                                    </option>
+                                }
+                            </select>
+
+                            <button type="submit" class="btn btn-primary">
+                                Save
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

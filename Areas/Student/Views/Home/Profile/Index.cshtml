@@ -1,5 +1,82 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
-@{
+﻿@{
+    Layout = "~/Areas/Student/Views/Shared/_StudentLayout.cshtml";
 }
+
+@model RU_ASP_Semester_Project.Models.Student
+
+@{
+    ViewData["Title"] = "My Profile";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/student.css" asp-append-version="true" />
+}
+
+<div class="student-profile">
+
+    <div class="student-profile-heading">
+        <h1>My Profile</h1>
+        <p>View your personal and academic information.</p>
+    </div>
+
+    <div class="student-profile-content">
+
+        <!-- Personal Information -->
+        <div class="student-dashboard-card">
+            <h2>Personal Information</h2>
+
+            <p>
+                <strong>First Name:</strong>
+                @Model.FirstName
+            </p>
+
+            <p>
+                <strong>Last Name:</strong>
+                @(Model.LastName ?? "Not provided")
+            </p>
+
+            <p>
+                <strong>Date of Birth:</strong>
+                @Model.DateOfBirth.ToString("MMMM dd, yyyy")
+            </p>
+        </div>
+
+        <!-- Contact Information -->
+        <div class="student-dashboard-card">
+            <h2>Contact Information</h2>
+
+            <p>
+                <strong>Email:</strong>
+                @(Model.Email ?? "Not provided")
+            </p>
+
+            <p>
+                <strong>Phone Number:</strong>
+                @(Model.PhoneNumber ?? "Not provided")
+            </p>
+        </div>
+
+        <!-- Student Information -->
+        <div class="student-dashboard-card">
+            <h2>Student Information</h2>
+
+            <p>
+                <strong>Student ID:</strong>
+                @Model.StudentId
+            </p>
+
+            <p>
+                <strong>Program:</strong>
+                @(Model.Program?.ProgramName ?? "No program assigned")
+            </p>
+
+            <p>
+                <strong>Department:</strong>
+                @(Model.Program?.Department?.DepartmentName
+                    ?? "No department assigned")
+            </p>
+        </div>
+
+    </div>
+
+</div>

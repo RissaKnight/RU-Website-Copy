@@ -1,4 +1,7 @@
-﻿
+﻿@{
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+}
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -95,12 +98,12 @@
             </div>
         </section>
 
-            <!-- UNIVERSITY BRAND -->
-            <div class="ru-brand">
-                <a asp-controller="Home" asp-action="Index">
-                    <img src="~/Images/Logo.png" alt="Rockford University Logo"></>
-                </a>
-            </div>
+        <!-- UNIVERSITY BRAND -->
+        <div class="ru-brand">
+            <a asp-controller="Home" asp-action="Index">
+                <img src="~/images/Rockford_University_logo.svg" alt="Rockford University Logo" height="50" />
+            </a>
+        </div>
     </header>
 
     <!-- ADMIN PORTAL BAR -->
@@ -114,76 +117,211 @@
     <div class="admin-container">
 
         <!-- SIDEBAR -->
+    
         <aside class="admin-sidebar">
 
-            <!-- NEEDS NAVIGATION LIST FOR CHECKS -->
-            <!-- DASHBOARD -->
-            <h3>ADMINISTRATION</h3>
-            <ul class="admin-nav">
-                <li>
-                    <a asp-area = "Admin"
-                        asp-controller ="AdminHome"
-                        asp-action ="Index">
-                        Dashboard
-                    </a>
-                </li>
-            </ul>
-            <!-- CONTENT APPROVALS-->
-            <h3>CONTENT APPROVALS</h3>
-            <ul class="admin-nav">
-                <li><a href="#">Pending Approvals</a></li>
-                <li><a href="#">News</a></li>
-                <li><a href="#">Announcements</a></li>
-                <li><a href="#">Events</a></li>
-                <li><a href="#">Blogs</a></li>
-            </ul>
+            <button type="button"
+                    class="admin-menu-toggle"
+                    id="adminMenuToggle"
+                    aria-expanded="false"
+                    aria-controls="adminSidebarLinks">
+                ADMIN MENU
+                <span class="menu-arrow">▼</span>
+            </button>
 
-            <!-- UNIVERITY MANAGEMENT -->
-            <h3>MANAGE UNIVERSITY</h3>
-            <ul class="admin-nav">
-                <li><a href="#">Students</a></li>
-                <li><a href="#">Employees</a></li>
-                <li><a href="#">Administrators</a></li>
-                <li><a href="#">Departments</a></li>
-                <li><a href="#">Academic Programs</a></li>
-                <li><a href="#">Courses</a></li>
-                <li><a href="#">Academic Terms</a></li>
-                <li><a href="#">Locations</a></li>
-            </ul>
+            <div class="admin-sidebar-links" id="adminSidebarLinks">
 
-            <!-- WEBSITE MANAGEMENT -->
-            <h3>MANAGE WEBSITE</h3>
-            <ul class="admin-nav">
-                <li><a href="#">Public Website</a></li>
-                <li><a href="#">Homepage Content</a></li>
-                <li><a href="#">Website Images</a></li>
-                <li><a href="#">File Attachments</a></li>
-            </ul>
+                <!-- DASHBOARD -->
+                <h3>ADMINISTRATION</h3>
+                <ul class="admin-nav">
+                    <li>
+                        <a asp-area="Admin"
+                           asp-controller="AdminHome"
+                           asp-action="Index"
+                           class="@(currentController == "AdminHome" ? "active" : "")">
+                            Back To Home Page
+                        </a>
+                    </li>
+                </ul>
 
-            <!-- USER ACCESS -->
-            <h3>USER ACCESS</h3>
-            <ul class="admin-nav">
-                <li><a href="#">User Accounts</a></li>
-                <li><a href="#">Role Management</a></li>
-                <li><a href="#">Password Resets</a></li>
-            </ul>
+                <!-- CONTENT APPROVALS -->
+                <h3>CONTENT APPROVALS</h3>
+                <ul class="admin-nav">
 
-            <!-- REPORTS -->
-            <h3>REPORTS</h3>
-            <ul class="admin-nav">
-                <li><a href="#">Student Reports</a></li>
-                <li><a href="#">Employee Reports</a></li>
-                <li><a href="#">Content Reports</a></li>
-            </ul>
+                    <li>
+                        <a href="#">Pending Approvals</a>
+                    </li>
 
-            <!-- ACCOUNT SETTINGS -->
-            <h3>ACCOUNT</h3>
-            <ul class="admin-nav">
-                <li><a href="#">Settings</a></li>
-                <li><a href="#">Activity History</a></li>
-            </ul>
+                    <!-- NEWS MANAGEMENT -->
+                    <li>
+                        <a asp-area="Admin"
+                           asp-controller="NewsManagement"
+                           asp-action="Index"
+                           class="@(currentController == "NewsManagement" ? "active" : "")">
+                            Pending News
+                        </a>
+                    </li>
 
+                    <li>
+                        <a asp-area="Admin"
+                           asp-controller="NewsManagement"
+                           asp-action="Approved"
+                           class="@(currentController == "NewsManagement" ? "active" : "")">
+                            Approved News
+                        </a>
+                    </li>
+
+                    <li>
+                        <a asp-area="Admin"
+                           asp-controller="NewsManagement"
+                           asp-action="Published"
+                           class="@(currentController == "NewsManagement" ? "active" : "")">
+                            Published News
+                        </a>
+                    </li>
+
+                    <!-- ANNOUNCEMENT MANAGEMENT -->
+                    <li>
+                        <a asp-area="Admin"
+                           asp-controller="AnnouncementManagement"
+                           asp-action="Index"
+                           class="@(currentController == "AnnouncementManagement" ? "active" : "")">
+                            Pending Announcements
+                        </a>
+                    </li>
+
+                    <li>
+                        <a asp-area="Admin"
+                           asp-controller="AnnouncementManagement"
+                           asp-action="Published"
+                           class="@(currentController == "AnnouncementManagement" ? "active" : "")">
+                            Published Announcements
+                        </a>
+                    </li>
+
+                    <li>
+                        <a asp-area="Admin"
+                           asp-controller="AnnouncementManagement"
+                           asp-action="Expired">
+                            Expired Announcements
+                        </a>
+                    </li>
+
+                    <!-- EVENT MANAGEMENT -->
+                    <li>
+                        <a asp-area="Admin"
+                           asp-controller="EventManagement"
+                           asp-action="Index"
+                           class="@(currentController == "EventManagement" ? "active" : "")">
+                            Pending Events
+                        </a>
+                    </li>
+
+                    <li>
+                        <a asp-area="Admin"
+                           asp-controller="EventManagement"
+                           asp-action="Approved"
+                           class="@(currentController == "EventManagement" ? "active" : "")">
+                            Approved Events
+                        </a>
+                    </li>
+
+                    <li>
+                        <a asp-area="Admin"
+                           asp-controller="EventManagement"
+                           asp-action="Published"
+                           class="@(currentController == "EventManagement" ? "active" : "")">
+                            Published Events
+                        </a>
+                    </li>
+
+                    <li>
+                        <a asp-area="Admin"
+                           asp-controller="BlogManagement"
+                           asp-action="Index"
+                           class="@(currentController == "BlogManagement" ? "active" : "")">
+                            Blog
+                        </a>
+                    </li>
+
+                </ul>
+
+                <!-- UNIVERSITY MANAGEMENT -->
+                <h3>MANAGE UNIVERSITY</h3>
+                <ul class="admin-nav">
+
+                    <li>
+                        <a asp-area="Admin"
+                           asp-controller="StudentManagement"
+                           asp-action="Index"
+                           class="@(currentController == "StudentManagement" ? "active" : "")">
+                            Students
+                        </a>
+                    </li>
+
+                    <li>
+                        <a asp-area="Admin"
+                           asp-controller="EmployeeManagement"
+                           asp-action="Index"
+                           class="@(currentController == "EmployeeManagement" ? "active" : "")">
+                            Employees
+                        </a>
+                    </li>
+
+                    <li>
+                        <a asp-area="Admin"
+                           asp-controller="AdminManagement"
+                           asp-action="Index"
+                           class="@(currentController == "AdminManagement" ? "active" : "")">
+                            Administrators
+                        </a>
+                    </li>
+
+                    <li>
+                        <a asp-area="Admin"
+                           asp-controller="DepartmentManagement"
+                           asp-action="Index"
+                           class="@(currentController == "DepartmentManagement" ? "active" : "")">
+                            Departments
+                        </a>
+                    </li>
+
+                    <li>
+                        <a asp-area="Admin"
+                           asp-controller="ProgramManagement"
+                           asp-action="Index"
+                           class="@(currentController == "ProgramManagement" ? "active" : "")">
+                            Academic Programs
+                        </a>
+                    </li>
+
+                    <li>
+                        <a asp-area="Admin"
+                           asp-controller="CourseManagement"
+                           asp-action="Index"
+                           class="@(currentController == "CourseManagement" ? "active" : "")">
+                            Courses
+                        </a>
+                    </li>
+
+                </ul>
+
+                <!-- USER ACCESS -->
+                <h3>USER ACCESS</h3>
+                <ul class="admin-nav">
+                    <li>
+                        <a asp-area="Admin"
+                           asp-controller="UserManagement"
+                           asp-action="Index"
+                           class="@(currentController == "UserManagement" ? "active" : "")">
+                            User Accounts
+                        </a>
+                    </li>
+                </ul>
+
+            </div>
         </aside>
+
 
         <!-- PAGE CONTENT -->
         <main class="admin-content">
@@ -220,6 +358,23 @@
 
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     @await RenderSectionAsync("Scripts", required: false)
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const menuButton = document.getElementById("adminMenuToggle");
+            const menuLinks = document.getElementById("adminSidebarLinks");
+
+            if (menuButton && menuLinks) {
+                menuButton.addEventListener("click", function () {
+                    menuLinks.classList.toggle("is-open");
+
+                    const isOpen = menuLinks.classList.contains("is-open");
+
+                    menuButton.setAttribute("aria-expanded", String(isOpen));
+                });
+            }
+        });
+    </script>
 
 </body>
 </html>

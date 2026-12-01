@@ -1,0 +1,85 @@
+﻿@model IEnumerable<RU_ASP_Semester_Project.Models.Event>
+
+@{
+    ViewData["Title"] = "Published Events";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+
+}
+
+<div class="admin-announcement-page">
+
+    <h1>Published Events</h1>
+
+    <p>Manage campus events that are currently published and visible to students and employees.</p>
+
+    <div class="admin-announcement-card">
+
+        @if (Model != null && Model.Any())
+        {
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Event Name</th>
+                        <th>Event Date</th>
+                        <th>Location</th>
+                        <th>Event Status</th>
+                        <th>Published Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var campusEvent in Model)
+                    {
+                        <tr>
+                            <td>@campusEvent.EventName</td>
+
+                            <td>
+                                @campusEvent.StartTime.ToString("MMM dd, yyyy")
+                            </td>
+
+                            <td>
+                                @(campusEvent.EventLocation?.LocationName ?? "Not specified")
+                            </td>
+
+                            <td>
+                                @campusEvent.EventStatus
+                            </td>
+
+                            <td>
+                                @(campusEvent.PublishedDate?.ToString("MMM dd, yyyy") ?? "Not available")
+                            </td>
+
+                            <td>
+                                <a asp-area="Admin"
+                                   asp-controller="EventManagement"
+                                   asp-action="Details"
+                                   asp-route-id="@campusEvent.EventId">
+                                    Review
+                                </a>
+
+                                |
+
+                                <a asp-area="Admin"
+                                   asp-controller="EventManagement"
+                                   asp-action="Edit"
+                                   asp-route-id="@campusEvent.EventId">
+                                    Edit
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+        else
+        {
+            <div class="events-empty">
+                <h2>No Published Events</h2>
+                <p>There are currently no published campus events.</p>
+            </div>
+        }
+
+    </div>
+
+</div>

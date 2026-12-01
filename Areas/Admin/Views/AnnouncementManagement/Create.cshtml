@@ -1,0 +1,40 @@
+﻿@model RU_ASP_Semester_Project.Models.Announcement
+
+@{
+    ViewData["Title"] = "Create Announcement";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container mt-4">
+    <h2>Create Announcement</h2>
+    <p>Create a new announcement for the university.</p>
+
+    <form asp-action="Create" method="post">
+
+        @Html.AntiForgeryToken()
+
+        <div class="mb-3">
+            <label asp-for="Title" class="form-label">Title</label>
+            <input asp-for="Title" class="form-control" required />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Content" class="form-label">Content</label>
+            <textarea asp-for="Content" class="form-control" rows="6" required></textarea>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="ExpirationDate" class="form-label">Expiration Date</label>
+            <input asp-for="ExpirationDate" type="date" class="form-control" />
+            <small class="text-muted">
+                Leave blank if the announcement should not expire.
+            </small>
+        </div>
+
+        <div class="mt-4">
+            <button type="submit" class="btn btn-primary">Create Announcement</button>
+            <a asp-action="Approved" class="btn btn-secondary">Cancel</a>
+        </div>
+
+    </form>
+</div>

@@ -1,0 +1,283 @@
+﻿@{
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Student Portal | Rockford University</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" />
+    <link rel="stylesheet" href="~/css/student.css" />
+
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+
+<body>
+
+    <!-- STUDENT HEADER -->
+    <header class="ru-header">
+
+        <section class="toparea">
+            <div class="toparea-container">
+
+                <div class="toparea-left">
+                    <a href="https://www.rockford.edu/admission/apply/">
+                        Apply Now
+                    </a>
+
+                    <a href="/contactus">
+                        Contact Us
+                    </a>
+                </div>
+
+                <div class="toparea-right">
+
+                    <!-- LOGOUT -->
+                    @if (User.Identity != null && User.Identity.IsAuthenticated)
+                    {
+                        <form action="/Account/Logout" method="post">
+                            @Html.AntiForgeryToken()
+
+                            <button type="submit" class="logout-button">
+                                Logout
+                            </button>
+                        </form>
+                    }
+
+                    <!-- WELCOME USER -->
+                    @if (User.Identity != null && User.Identity.IsAuthenticated)
+                    {
+                        var firstName = User.FindFirst("FirstName")?.Value;
+                        var lastName = User.FindFirst("LastName")?.Value;
+
+                        if (!string.IsNullOrWhiteSpace(firstName) ||
+                            !string.IsNullOrWhiteSpace(lastName))
+                        {
+                            <span class="welcome-user">
+                                Welcome, @firstName @lastName
+                            </span>
+                        }
+                    }
+
+                    <a href="https://www.rockford.edu/about/">About</a>
+
+                    <a href="https://www.rockford.edu/newsroom/">Newsroom</a>
+
+                    <a href="https://www.givecampus.com/5m190o" target="_blank">
+                        Give
+                    </a>
+
+                    <a href="https://rockford.libguides.com/home">
+                        Library
+                    </a>
+
+                    <a href="/Account/Login">
+                        my.rockford.edu
+                    </a>
+
+                    <form role="search" method="get"
+                          action="https://www.rockford.edu/">
+                        <input type="search"
+                               name="s"
+                               placeholder="Search..." />
+                        <button type="submit">Search</button>
+                    </form>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- UNIVERSITY BRAND -->
+        <div class="ru-brand">
+            <a asp-controller="Home" asp-action="Index">
+                <img src="~/images/Rockford_University_logo.svg" alt="Rockford University Logo" height="50" />
+            </a>
+        </div>
+        
+    </header>
+
+    <!-- STUDENT PORTAL BAR -->
+    <div class="student-portal-bar">
+        STUDENT PORTAL
+    </div>
+
+    <!-- MAIN PAGE AREA -->
+    <div class="student-container">
+
+        <!-- SIDEBAR -->
+        <aside class="student-sidebar">
+
+            <button type="button"
+                    class="student-menu-toggle"
+                    id="studentMenuToggle"
+                    aria-expanded="false"
+                    aria-controls="studentSidebarLinks">
+                STUDENT Menu
+                <span class="menu-arrow">▼</span>
+            </button>
+
+            <div class="student-sidebar-links" id="studentSidebarLinks">
+                
+                <!-- MAIN NAVIGATION -->
+                <h3>STUDENT</h3>
+                <ul class="student-nav">
+                    <li>
+                        <a asp-area="Student"
+                           asp-controller="StudentDashboard"
+                           asp-action="Index"
+                           class="@(currentController == "StudentDashboard" ? "active" : "")">
+                            Dashboard
+                        </a>
+                    </li>
+                    <li>
+                        <a asp-area="Student"
+                           asp-controller="StudentHome"
+                           asp-action="Index"
+                           class="@(currentController == "StudentHome" ? "active" : "")">
+                            Back To Home Page
+                        </a>
+                    </li>
+                </ul>
+
+                <!-- MY INFORMATION -->
+                <h3>MY INFORMATION</h3>
+                <ul class="student-nav">
+                    <li>
+                        <a asp-area="Student"
+                           asp-controller="Profile"
+                           asp-action="Index"
+                           class="@(currentController == "Profile" ? "active" : "")">
+                            My Profile
+                        </a>
+                    </li>
+                </ul>
+
+                <!-- ACADEMICS -->
+                <h3>ACADEMICS</h3>
+                <ul class="student-nav">
+                    <li>
+                        <a asp-area="Student"
+                           asp-controller="Courses"
+                           asp-action="Index"
+                           class="@(currentController == "Courses" ? "active" : "")">
+                            My Courses
+                        </a>
+                    </li>
+                    <li>
+                        <a asp-area="Student"
+                           asp-controller="Grades"
+                           asp-action="Index"
+                           class="@(currentController == "Grades" ? "active" : "")">
+                            Grades
+                        </a>
+                    </li>
+                    <li>
+                        <a asp-area="Student"
+                           asp-controller="GPA"
+                           asp-action="Index"
+                           class="@(currentController == "GPA" ? "active" : "")">
+                            GPA
+                        </a>
+                    </li>
+                    <li>
+                        <a asp-area="Student"
+                           asp-controller="AcademicPrograms"
+                           asp-action="Index"
+                           class="@(currentController == "AcademicPrograms" ? "active" : "")">
+                            Academic Programs
+                        </a>
+                    </li>
+                </ul>
+
+                <!-- CAMPUS INFORMATION -->
+                <h3>CAMPUS INFORMATION</h3>
+                <ul class="student-nav">
+                    <li>
+                        <a asp-area=""
+                           asp-controller="Announcement"
+                           asp-action="Index"
+                           class="@(currentController == "Announcement" ? "active" : "")">
+                            Announcements
+                        </a>
+                    </li>
+                    <li>
+                        <a asp-area=""
+                           asp-controller="Event"
+                           asp-action="Index"
+                           class="@(currentController == "Event" ? "active" : "")">
+                            Upcoming Events
+                        </a>
+                    </li>
+                    <li>
+                        <a asp-area=""
+                           asp-controller="NewsHappenings"
+                           asp-action="Index"
+                           class="@(currentController == "NewsHappenings" ? "active" : "")">
+                            News & Happenings
+                        </a>
+                    </li>
+                </ul>
+
+                <!-- SUPPORT -->
+                <h3>SUPPORT</h3>
+                <ul class="student-nav">
+                    <li>
+                        <a href="#">Help & Support</a>
+                    </li>
+                </ul>
+
+            </div>
+        </aside>
+
+        <!-- PAGE CONTENT -->
+        <main class="student-content">
+            @RenderBody()
+        </main>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="student-footer">
+        <div class="copyright">
+            <div class="copyright-content">
+
+                <div class="back-top">
+                    <a href="#top">Back to Top ↑</a>
+                </div>
+
+                <p>
+                    Copyright &copy; 2026 Rockford University,
+                    all rights reserved
+                </p>
+
+            </div>
+        </div>
+    </footer>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const menuButton = document.getElementById("studentMenuToggle");
+            const menuLinks = document.getElementById("studentSidebarLinks");
+
+            if (menuButton && menuLinks) {
+                menuButton.addEventListener("click", function () {
+                    menuLinks.classList.toggle("is-open");
+
+                    const isOpen = menuLinks.classList.contains("is-open");
+
+                    menuButton.setAttribute("aria-expanded", String(isOpen));
+                });
+            }
+        });
+    </script>
+</body>
+</html>

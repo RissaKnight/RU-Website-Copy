@@ -10,7 +10,7 @@ namespace RU_ASP_Semester_Project.Models
         //generic dummy test
         [Key]
         public string AdminId { get; set; } = string.Empty;
-        [ForeignKey("nameof(AdminId)")]
+        [ForeignKey(nameof(AdminId))]
         public IdentityUser? User { get; set; }
 
         public required string FirstName { get; set; }

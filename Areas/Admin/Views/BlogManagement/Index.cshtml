@@ -1,0 +1,88 @@
+﻿@model IEnumerable<RU_ASP_Semester_Project.Models.Blog>
+
+@{
+    ViewData["Title"] = "Blog Management";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="admin-page">
+    <div class="admin-page-header">
+        <h1>Blog Management</h1>
+        <p>View and manage blog posts.</p>
+    </div>
+
+    <div class="admin-section">
+        <a asp-area="Admin"
+           asp-controller="BlogManagement"
+           asp-action="Create"
+           class="btn btn-primary">
+            + Create Blog Post
+        </a>
+    </div>
+
+    <div class="admin-section">
+        <h2>Blog Posts</h2>
+
+        @if (Model != null && Model.Any())
+        {
+            <div class="table-responsive">
+                <table class="table table-striped table-bordered">
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>Author</th>
+                            <th>Published Date</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var blog in Model)
+                        {
+                            <tr>
+                                <td>@blog.Title</td>
+                                <td>@blog.Author</td>
+                                <td>
+                                    @(blog.PublishedDate?.ToString("MM/dd/yyyy") ?? "Not set")
+                                </td>
+                                <td>
+                                    @(blog.isPublished ? "Published" : "Draft")
+                                </td>
+                                <td>
+                                    <a asp-area="Admin"
+                                       asp-controller="BlogManagement"
+                                       asp-action="Edit"
+                                       asp-route-id="@blog.BlogId"
+                                       class="btn btn-primary btn-sm">
+                                        Edit
+                                    </a>
+
+                                    <form asp-area="Admin"
+                                          asp-controller="BlogManagement"
+                                          asp-action="Delete"
+                                          asp-route-id="@blog.BlogId"
+                                          method="post"
+                                          style="display:inline;"
+                                          onsubmit="return confirm('Are you sure you want to delete this blog post?');">
+
+                                        @Html.AntiForgeryToken()
+
+                                        <button type="submit" class="btn btn-danger btn-sm">
+                                            Delete
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-info">
+                No blog posts have been created yet.
+            </div>
+        }
+    </div>
+</div>

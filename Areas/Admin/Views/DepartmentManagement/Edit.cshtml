@@ -1,0 +1,113 @@
+﻿@model RU_ASP_Semester_Project.Models.Department
+
+@{
+    ViewData["Title"] = "Edit Department";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="admin-page">
+
+    <div class="admin-page-header">
+        <h1>Edit Department</h1>
+        <p>Update Rockford University department information.</p>
+    </div>
+
+    <div class="admin-section">
+
+        <form asp-area="Admin"
+              asp-controller="DepartmentManagement"
+              asp-action="Edit"
+              asp-route-id="@Model.DepartmentId"
+              method="post">
+
+            @Html.AntiForgeryToken()
+
+            <input type="hidden" asp-for="DepartmentId" />
+
+            <div asp-validation-summary="All" class="text-danger"></div>
+
+            <h2>Department Information</h2>
+
+            <div class="mb-3">
+                <label asp-for="DepartmentName" class="form-label">
+                    Department Name
+                </label>
+
+                <input asp-for="DepartmentName" class="form-control" />
+
+                <span asp-validation-for="DepartmentName"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="DepartmentDescription" class="form-label">
+                    Department Description
+                </label>
+
+                <textarea asp-for="DepartmentDescription"
+                          class="form-control"
+                          rows="4"></textarea>
+
+                <span asp-validation-for="DepartmentDescription"
+                      class="text-danger"></span>
+            </div>
+
+            <hr />
+
+            <h2>Contact Information</h2>
+
+            <div class="mb-3">
+                <label asp-for="OfficeLocation" class="form-label">
+                    Office Location
+                </label>
+
+                <input asp-for="OfficeLocation" class="form-control" />
+
+                <span asp-validation-for="OfficeLocation"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="PhoneNumber" class="form-label">
+                    Phone Number
+                </label>
+
+                <input asp-for="PhoneNumber" class="form-control" />
+
+                <span asp-validation-for="PhoneNumber"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Email" class="form-label">
+                    Department Email
+                </label>
+
+                <input asp-for="Email" class="form-control" />
+
+                <span asp-validation-for="Email"
+                      class="text-danger"></span>
+            </div>
+
+            <hr />
+
+            <button type="submit" class="btn btn-primary">
+                Save Changes
+            </button>
+
+            <a asp-area="Admin"
+               asp-controller="DepartmentManagement"
+               asp-action="Index"
+               class="btn btn-secondary">
+                Cancel
+            </a>
+
+        </form>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

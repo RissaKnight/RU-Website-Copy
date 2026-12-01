@@ -1,0 +1,186 @@
+﻿@model RU_ASP_Semester_Project.ViewModels.AdminCreateUsersViewModel
+
+@{
+    ViewData["Title"] = "Create User";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="admin-page">
+    <div class="admin-page-header">
+        <h1>Create User Account</h1>
+        <p>Create a new Student, Employee, or Administrator account.</p>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["SuccessMessage"]
+        </div>
+    }
+
+    <div class="admin-section">
+        <form asp-area="Admin"
+              asp-controller="UserManagement"
+              asp-action="Create"
+              method="post">
+
+            @Html.AntiForgeryToken()
+
+            <div asp-validation-summary="All" class="text-danger"></div>
+
+            <h2>Account Information</h2>
+
+            <div class="mb-3">
+                <label asp-for="UserType" class="form-label">User Type</label>
+                <select asp-for="UserType" class="form-select" id="userType">
+                    <option value="">-- Select User Type --</option>
+                    <option value="Student">Student</option>
+                    <option value="Employee">Employee</option>
+                    <option value="Admin">Administrator</option>
+                </select>
+                <span asp-validation-for="UserType" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="FirstName" class="form-label"></label>
+                <input asp-for="FirstName" class="form-control" />
+                <span asp-validation-for="FirstName" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="LastName" class="form-label"></label>
+                <input asp-for="LastName" class="form-control" />
+                <span asp-validation-for="LastName" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Email" class="form-label"></label>
+                <input asp-for="Email" class="form-control" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="PhoneNumber" class="form-label"></label>
+                <input asp-for="PhoneNumber" class="form-control" />
+                <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="DateOfBirth" class="form-label"></label>
+                <input asp-for="DateOfBirth" type="date" class="form-control" />
+                <span asp-validation-for="DateOfBirth" class="text-danger"></span>
+            </div>
+
+            <hr />
+
+            <div id="studentFields" style="display:none;">
+                <h2>Student Information</h2>
+
+                <div class="mb-3">
+                    <label asp-for="ProgramId" class="form-label">Academic Program</label>
+                    <select asp-for="ProgramId"
+                            asp-items="ViewBag.Programs"
+                            class="form-select">
+                        <option value="">-- Select Academic Program --</option>
+                    </select>
+                    <span asp-validation-for="ProgramId" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div id="employeeFields" style="display:none;">
+                <h2>Employee Information</h2>
+
+                <div class="mb-3">
+                    <label asp-for="JobTitle" class="form-label"></label>
+                    <input asp-for="JobTitle" class="form-control" />
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="DepartmentId" class="form-label">Department</label>
+                    <select asp-for="DepartmentId"
+                            asp-items="ViewBag.Departments"
+                            class="form-select">
+                        <option value="">-- Select Department --</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="adminFields" style="display:none;">
+                <h2>Administrator Information</h2>
+
+                <div class="mb-3">
+                    <label asp-for="JobTitle" class="form-label"></label>
+                    <input asp-for="JobTitle" class="form-control" />
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="AdminDepartmentId" class="form-label">Department ID</label>
+                    <input asp-for="AdminDepartmentId" class="form-control" />
+                </div>
+            </div>
+
+            <hr />
+
+            <h2>Login Password</h2>
+
+            <div class="mb-3">
+                <label asp-for="Password" class="form-label"></label>
+                <input asp-for="Password" class="form-control" />
+                <span asp-validation-for="Password" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="ConfirmPassword" class="form-label"></label>
+                <input asp-for="ConfirmPassword" class="form-control" />
+                <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                Create Account
+            </button>
+
+            <button type="button"
+                    class="btn btn-secondary"
+                    onclick="window.history.back();">
+                Cancel
+            </button>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        const userType = document.getElementById("userType");
+
+        const studentFields = document.getElementById("studentFields");
+        const employeeFields = document.getElementById("employeeFields");
+        const adminFields = document.getElementById("adminFields");
+
+        function updateUserFields() {
+
+            if (!(userType instanceof HTMLSelectElement) ||
+                !studentFields || !employeeFields || !adminFields) {
+                return;
+            }
+
+            const selectedType = userType.value;
+
+            studentFields.style.display =
+                selectedType === "Student" ? "block" : "none";
+
+            employeeFields.style.display =
+                selectedType === "Employee" ? "block" : "none";
+
+            adminFields.style.display =
+                selectedType === "Admin" ? "block" : "none";
+        }
+
+        if (userType instanceof HTMLSelectElement) {
+            userType.addEventListener("change", updateUserFields);
+            updateUserFields();
+        }
+    </script>
+}
+

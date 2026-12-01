@@ -1,0 +1,201 @@
+﻿@model RU_ASP_Semester_Project.ViewModels.AdminDashboardViewModel
+
+@{
+    ViewData["Title"] = "Admin Dashboard";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="admin-dashboard">
+
+    <div class="admin-dashboard-heading">
+        <div>
+            <h1>Admin Control Center</h1>
+            <p>Welcome to the Rockford University administration dashboard.</p>
+        </div>
+    </div>
+
+    <!-- OVERVIEW CARDS -->
+    <div class="admin-dashboard-summary">
+
+        <div class="admin-dashboard-card">
+            <h3>Pending Approvals</h3>
+            <span class="admin-dashboard-number">@Model.TotalPendingApprovals</span>
+            <p>Items waiting for review</p>
+        </div>
+
+        <div class="admin-dashboard-card">
+            <h3>Approved Content</h3>
+            <span class="admin-dashboard-number">@Model.TotalApprovedContent</span>
+            <p>Approved and awaiting publication</p>
+        </div>
+
+        <div class="admin-dashboard-card">
+            <h3>Published Content</h3>
+            <span class="admin-dashboard-number">@Model.TotalPublishedContent</span>
+            <p>Currently published items</p>
+        </div>
+
+        <div class="admin-dashboard-card">
+            <h3>Upcoming Events</h3>
+            <span class="admin-dashboard-number">@Model.UpcomingEventsCount</span>
+            <p>Scheduled and published events</p>
+        </div>
+
+    </div>
+
+    <!-- PENDING APPROVALS -->
+    <section class="admin-dashboard-section">
+        <h2>Pending Approvals</h2>
+
+        <div class="admin-dashboard-approval-grid">
+
+            <div class="admin-dashboard-approval-card">
+                <h3>News</h3>
+                <span>@Model.PendingNewsCount</span>
+                <a asp-area="Admin"
+                   asp-controller="NewsManagement"
+                   asp-action="Index">Review News</a>
+            </div>
+
+            <div class="admin-dashboard-approval-card">
+                <h3>Announcements</h3>
+                <span>@Model.PendingAnnouncementCount</span>
+                <a asp-area="Admin"
+                   asp-controller="AnnouncementManagement"
+                   asp-action="Index">Review Announcements</a>
+            </div>
+
+            <div class="admin-dashboard-approval-card">
+                <h3>Events</h3>
+                <span>@Model.PendingEventCount</span>
+                <a asp-area="Admin"
+                   asp-controller="EventManagement"
+                   asp-action="Index">Review Events</a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- UNIVERSITY TOTALS -->
+    <section class="admin-dashboard-section">
+        <h2>University Overview</h2>
+
+        <div class="admin-dashboard-university-grid">
+
+            <div class="admin-dashboard-small-card">
+                <h3>Total Students</h3>
+                <span>@Model.TotalStudents</span>
+            </div>
+
+            <div class="admin-dashboard-small-card">
+                <h3>Total Employees</h3>
+                <span>@Model.TotalEmployees</span>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- UPCOMING EVENTS -->
+    <section class="admin-dashboard-section">
+        <h2>Upcoming Events</h2>
+
+        @if (Model.UpcomingEvents.Any())
+        {
+            <div class="admin-dashboard-list">
+
+                @foreach (var item in Model.UpcomingEvents)
+                {
+                    <div class="admin-dashboard-list-item">
+                        <div>
+                            <h3>@item.EventName</h3>
+                            <p>@item.StartTime.ToString("MMMM dd, yyyy")</p>
+                            <p>@item.StartTime.ToString("h:mm tt")</p>
+                        </div>
+                    </div>
+                }
+
+            </div>
+        }
+        else
+        {
+            <div class="admin-dashboard-empty">
+                <p>There are currently no upcoming events.</p>
+            </div>
+        }
+    </section>
+
+    <!-- RECENT NEWS -->
+    <section class="admin-dashboard-section">
+        <h2>Recent News Submissions</h2>
+
+        @if (Model.RecentNews.Any())
+        {
+            <div class="admin-dashboard-list">
+
+                @foreach (var item in Model.RecentNews)
+                {
+                    <div class="admin-dashboard-list-item">
+                        <div>
+                            <h3>@item.Title</h3>
+                            <p>Submitted by: @(item.SubmittedBy ?? "Unknown")</p>
+                            <p>
+                                Submitted:
+                                @(item.SubmittedDate?.ToString("MMMM dd, yyyy") ?? "Date unavailable")
+                            </p>
+                        </div>
+
+                        <a asp-area="Admin"
+                           asp-controller="NewsManagement"
+                           asp-action="Details"
+                           asp-route-id="@item.NewsId">View</a>
+                    </div>
+                }
+
+            </div>
+        }
+        else
+        {
+            <div class="admin-dashboard-empty">
+                <p>There are currently no news submissions.</p>
+            </div>
+        }
+    </section>
+
+    <!-- RECENT ANNOUNCEMENTS -->
+    <section class="admin-dashboard-section">
+        <h2>Recent Announcement Submissions</h2>
+
+        @if (Model.RecentAnnouncements.Any())
+        {
+            <div class="admin-dashboard-list">
+
+                @foreach (var item in Model.RecentAnnouncements)
+                {
+                    <div class="admin-dashboard-list-item">
+                        <div>
+                            <h3>@item.Title</h3>
+                            <p>Submitted by: @(item.SubmittedBy ?? "Unknown")</p>
+                            <p>
+                                Submitted:
+                                @(item.SubmittedDate?.ToString("MMMM dd, yyyy") ?? "Date unavailable")
+                            </p>
+                        </div>
+
+                        <a asp-area="Admin"
+                           asp-controller="AnnouncementManagement"
+                           asp-action="Details"
+                           asp-route-id="@item.AnnouncementId">View</a>
+                    </div>
+                }
+
+            </div>
+        }
+        else
+        {
+            <div class="admin-dashboard-empty">
+                <p>There are currently no announcement submissions.</p>
+            </div>
+        }
+    </section>
+
+</div>

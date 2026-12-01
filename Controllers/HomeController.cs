@@ -1,33 +1,41 @@
+
 using Microsoft.AspNetCore.Mvc;
-using RU_ASP_Semester_Project.Models;
+using Microsoft.EntityFrameworkCore;
+using RU_ASP_Semester_Project.Data;
+using RU_ASP_Semester_Project.ViewModels;
 using System.Diagnostics;
 
 namespace RU_ASP_Semester_Project.Controllers
 {
     public class HomeController : Controller
     {
-        //PUBLIC HOME
-        public IActionResult Index()
+        private readonly ApplicationDbContext _context;
+
+        public HomeController(ApplicationDbContext context)
         {
-            //CHECK IF USER LOG IN
+            _context = context;
+        }
+
+        // PUBLIC HOME
+        public async Task<IActionResult> Index()
+        {
+            // CHECK IF USER LOGGED IN
             if (User.Identity != null && User.Identity.IsAuthenticated)
             {
-
-                //ADMIN DASH
                 if (User.IsInRole("Admin"))
                 {
                     return RedirectToAction(
                         "Index", "AdminHome",
                         new { area = "Admin" });
                 }
-                //EMPLOYEE DASH
+
                 if (User.IsInRole("Employee"))
                 {
                     return RedirectToAction(
                         "Index", "EmployeeHome",
                         new { area = "Employee" });
                 }
-                //STUDENT DASH
+
                 if (User.IsInRole("Student"))
                 {
                     return RedirectToAction(
@@ -35,7 +43,15 @@ namespace RU_ASP_Semester_Project.Controllers
                         new { area = "Student" });
                 }
             }
-            //IF NO LOG IN PUBLIC
+
+            // GET PUBLISHED BLOG POSTS
+            var blogs = await _context.Blogs
+                .Where(b => b.PublishedDate != null)
+                .OrderByDescending(b => b.PublishedDate)
+                .ToListAsync();
+
+            ViewBag.Blogs = blogs;
+
             return View();
         }
 
@@ -44,11 +60,14 @@ namespace RU_ASP_Semester_Project.Controllers
             return View();
         }
 
-        //ERROR PAGE
+        // ERROR PAGE
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
         public IActionResult Error()
         {
-            return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
+            return View(new ErrorViewModel
+            {
+                RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier
+            });
         }
     }
 }

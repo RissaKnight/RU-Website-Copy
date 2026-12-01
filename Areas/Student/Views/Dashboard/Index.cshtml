@@ -1,0 +1,98 @@
+﻿@{
+    Layout = "~/Areas/Student/Views/Shared/_StudentLayout.cshtml";
+}
+
+@model RU_ASP_Semester_Project.ViewModels.StudentDashboardViewModel
+
+@{
+    ViewData["Title"] = "Student Dashboard";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/student.css" asp-append-version="true" />
+}
+
+<div class="student-dashboard">
+
+    <div class="student-dashboard-heading">
+        <h1>Student Dashboard</h1>
+        <p>
+            Welcome, @Model.Student?.FirstName @Model.Student?.LastName!
+        </p>
+    </div>
+
+    <div class="student-dashboard-content">
+
+        <!-- Enrolled Courses -->
+        <div class="student-dashboard-card">
+            <h2>My Courses</h2>
+
+            @if (Model.EnrolledCourses.Any())
+            {
+                <ul>
+                    @foreach (var course in Model.EnrolledCourses)
+                    {
+                        <li>
+                            <strong>@course.CourseName</strong>
+
+                            @if (!string.IsNullOrWhiteSpace(course.CourseDescription))
+                            {
+                                <p>@course.CourseDescription</p>
+                            }
+                        </li>
+                    }
+                </ul>
+            }
+            else
+            {
+                <p>You are not currently enrolled in any courses.</p>
+            }
+
+           
+        </div>
+        <!-- Announcements -->
+        <div class="student-dashboard-card">
+            <h2>Announcements</h2>
+
+            @if (Model.Announcements.Any())
+            {
+                @foreach (var announcement in Model.Announcements)
+                {
+                    <div class="student-announcement">
+
+                        <h3>@announcement.Title</h3>
+
+                        @if (!string.IsNullOrWhiteSpace(announcement.Content))
+                        {
+                            <p>@announcement.Content</p>
+                        }
+
+                        @if (!string.IsNullOrWhiteSpace(announcement.ImagePath))
+                        {
+                            <img src="@announcement.ImagePath"
+                                 alt="@announcement.AnnouncementImageDisplayName"
+                                 class="student-announcement-image" />
+                        }
+
+                        @if (announcement.PublishedDate.HasValue)
+                        {
+                            <p>
+                                <small>
+                                    Published:
+                                    @announcement.PublishedDate.Value.ToString("MMMM dd, yyyy")
+                                </small>
+                            </p>
+                        }
+
+                    </div>
+                }
+            }
+            else
+            {
+                <p>There are currently no announcements.</p>
+            }
+        </div>
+
+    </div>
+
+</div>

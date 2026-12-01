@@ -1,0 +1,156 @@
+﻿@model IEnumerable<RU_ASP_Semester_Project.Models.Admin>
+
+@{
+    ViewData["Title"] = "Administrator Management";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="admin-page">
+
+    <div class="admin-page-header">
+        <h1>Administrator Management</h1>
+        <p>View and manage Rockford University administrators.</p>
+    </div>
+
+    <!-- SUCCESS MESSAGE -->
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["SuccessMessage"]
+        </div>
+    }
+
+    <!-- ERROR MESSAGE -->
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["ErrorMessage"]
+        </div>
+    }
+
+    <!-- ADMINISTRATOR SEARCH -->
+    <div class="admin-section">
+
+        <div class="mb-3">
+            <a asp-area="Admin"
+               asp-controller="UserManagement"
+               asp-action="Create"
+               asp-route-userType="Admin"
+               class="btn btn-primary">
+                + Create New Administrator
+            </a>
+        </div>
+
+        <form asp-area="Admin"
+              asp-controller="AdminManagement"
+              asp-action="Index"
+              method="get">
+
+            <div class="search-container">
+
+                <input type="text"
+                       name="searchString"
+                       value="@Context.Request.Query["searchString"]"
+                       placeholder="Search by Administrator ID, name, email, or job title..."
+                       class="form-control" />
+
+                <button type="submit" class="btn btn-primary">
+                    Search
+                </button>
+
+                <a asp-area="Admin"
+                   asp-controller="AdminManagement"
+                   asp-action="Index"
+                   class="btn btn-secondary">
+                    Clear
+                </a>
+
+            </div>
+        </form>
+
+    </div>
+
+    <!-- ADMINISTRATOR LIST -->
+    <div class="admin-section">
+
+        <h2>Registered Administrators</h2>
+
+        @if (Model != null && Model.Any())
+        {
+            <div class="table-responsive">
+
+                <table class="table table-striped table-bordered">
+
+                    <thead>
+                        <tr>
+                            <th>Administrator ID</th>
+                            <th>First Name</th>
+                            <th>Last Name</th>
+                            <th>Email</th>
+                            <th>Phone Number</th>
+                            <th>Job Title</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var administrator in Model)
+                        {
+                            <tr>
+                                <td>@administrator.AdminId</td>
+                                <td>@administrator.FirstName</td>
+                                <td>@administrator.LastName</td>
+                                <td>@administrator.Email</td>
+                                <td>@administrator.PhoneNumber</td>
+                                <td>@administrator.JobTitle</td>
+
+                                <td>
+                                    <a asp-area="Admin"
+                                       asp-controller="AdminManagement"
+                                       asp-action="Details"
+                                       asp-route-id="@administrator.AdminId"
+                                       class="btn btn-info btn-sm">
+                                        Details
+                                    </a>
+
+                                    <a asp-area="Admin"
+                                       asp-controller="AdminManagement"
+                                       asp-action="Edit"
+                                       asp-route-id="@administrator.AdminId"
+                                       class="btn btn-primary btn-sm">
+                                        Edit
+                                    </a>
+
+                                    <form asp-area="Admin"
+                                          asp-controller="AdminManagement"
+                                          asp-action="Delete"
+                                          asp-route-id="@administrator.AdminId"
+                                          method="post"
+                                          style="display:inline;"
+                                          onsubmit="return confirm('Are you sure you want to delete this administrator profile?');">
+
+                                        @Html.AntiForgeryToken()
+
+                                        <button type="submit" class="btn btn-danger btn-sm">
+                                            Delete
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+
+                </table>
+
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-info">
+                No administrator records were found.
+            </div>
+        }
+
+    </div>
+
+</div>

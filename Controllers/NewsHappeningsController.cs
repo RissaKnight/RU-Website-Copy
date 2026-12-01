@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using RU_ASP_Semester_Project.Data;
 using RU_ASP_Semester_Project.Models;
+using RU_ASP_Semester_Project.ViewModels;
 
 namespace RU_ASP_Semester_Project.Controllers
 {
@@ -32,7 +33,7 @@ namespace RU_ASP_Semester_Project.Controllers
         [HttpGet]
         public IActionResult Create()
         {
-            return View();
+            return View("NewsHappeningsForm");
         }
 
         // Process submitted news
@@ -54,7 +55,7 @@ namespace RU_ASP_Semester_Project.Controllers
                 return RedirectToAction(nameof(Index));
             }
 
-            return View(news);
+            return View("NewsHappeningsForm", news);
         }
 
         // View one news article

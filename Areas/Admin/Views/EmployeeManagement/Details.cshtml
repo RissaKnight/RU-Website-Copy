@@ -1,0 +1,89 @@
+﻿@model RU_ASP_Semester_Project.Models.Employee
+
+@{
+    ViewData["Title"] = "Employee Details";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="admin-page">
+
+    <div class="admin-page-header">
+        <h1>Employee Details</h1>
+        <p>View complete employee information.</p>
+    </div>
+
+    <div class="admin-section">
+
+        <h2>Employee Information</h2>
+
+        <table class="table table-bordered">
+
+            <tr>
+                <th>Employee ID</th>
+                <td>@Model.EmployeeId</td>
+            </tr>
+
+            <tr>
+                <th>First Name</th>
+                <td>@Model.FirstName</td>
+            </tr>
+
+            <tr>
+                <th>Last Name</th>
+                <td>@Model.LastName</td>
+            </tr>
+
+            <tr>
+                <th>Date of Birth</th>
+                <td>@Model.DateOfBirth.ToString("MM/dd/yyyy")</td>
+            </tr>
+
+            <tr>
+                <th>Email</th>
+                <td>@Model.Email</td>
+            </tr>
+
+            <tr>
+                <th>Phone Number</th>
+                <td>@Model.PhoneNumber</td>
+            </tr>
+
+            <tr>
+                <th>Job Title</th>
+                <td>@Model.JobTitle</td>
+            </tr>
+
+            <tr>
+                <th>Department</th>
+                <td>@(Model.Department?.DepartmentName ?? "Not Assigned")</td>
+            </tr>
+
+            <tr>
+                <th>Program</th>
+                <td>@Model.Program</td>
+            </tr>
+
+        </table>
+
+        <div class="mt-4">
+
+            <a asp-area="Admin"
+               asp-controller="EmployeeManagement"
+               asp-action="Edit"
+               asp-route-id="@Model.EmployeeId"
+               class="btn btn-primary">
+                Edit Employee
+            </a>
+
+            <a asp-area="Admin"
+               asp-controller="EmployeeManagement"
+               asp-action="Index"
+               class="btn btn-secondary">
+                Back to Employees
+            </a>
+
+        </div>
+
+    </div>
+
+</div>

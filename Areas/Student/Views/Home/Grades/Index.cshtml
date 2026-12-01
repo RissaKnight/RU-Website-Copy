@@ -1,5 +1,63 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
+﻿@model IEnumerable<RU_ASP_Semester_Project.Models.Grade>
+
 @{
+    Layout = "~/Areas/Student/Views/Shared/_StudentLayout.cshtml";
+    ViewData["Title"] = "My Grades";
 }
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/student.css" asp-append-version="true" />
+}
+
+<div class="student-dashboard">
+
+    <div class="student-dashboard-heading">
+        <h1>My Grades</h1>
+        <p>View your grades for your enrolled courses.</p>
+    </div>
+
+    <div class="student-dashboard-content">
+
+        <div class="student-dashboard-card">
+            <h2>Course Grades</h2>
+
+            @if (Model.Any())
+            {
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Course</th>
+                            <th>Numeric Grade</th>
+                            <th>Letter Grade</th>
+                            <th>Grade Points</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var grade in Model)
+                        {
+                            <tr>
+                                <td>@(grade.Course?.CourseName ?? "Course unavailable")</td>
+                                <td>
+                                    @(grade.NumericGrade.HasValue
+                                        ? $"{grade.NumericGrade.Value:0.##}%"
+                                        : "Not recorded")
+                                </td>
+                                <td>@(grade.LetterGrade ?? "Not recorded")</td>
+                                <td>
+                                    @(grade.GradePoints?.ToString("0.00") ?? "Not recorded")
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+            else
+            {
+                <p>There are currently no grades available.</p>
+            }
+
+        </div>
+
+    </div>
+</div>

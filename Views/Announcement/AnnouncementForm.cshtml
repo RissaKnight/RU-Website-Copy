@@ -1,5 +1,102 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
+﻿@model RU_ASP_Semester_Project.Models.Announcement
+
 @{
+    ViewData["Title"] = "Submit Announcement";
+}
+
+<div class="announcement-form-page">
+
+    <div class="announcement-form-header">
+
+        <a href="/Announcement/Index" class="back-link">
+            ← Back to Announcements
+        </a>
+
+        <h1>Submit an Announcement</h1>
+
+        <p>
+            Use this form to submit an announcement for the campus community.
+            Your submission will be reviewed by an administrator before
+            it is published.
+        </p>
+
+    </div>
+
+    <div class="announcement-form-container">
+
+        <form asp-controller="Announcement"
+              asp-action="Create"
+              method="post">
+
+            @Html.AntiForgeryToken()
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger"></div>
+
+            <!-- Announcement Title -->
+            <div class="form-group">
+                <label asp-for="Title">Announcement Title</label>
+
+                <input asp-for="Title"
+                       class="form-control"
+                       placeholder="Enter announcement title" />
+
+                <span asp-validation-for="Title"
+                      class="text-danger"></span>
+            </div>
+
+            <!-- Announcement Content -->
+            <div class="form-group">
+                <label asp-for="Content">Announcement Details</label>
+
+                <textarea asp-for="Content"
+                          class="form-control"
+                          rows="8"
+                          placeholder="Enter announcement details..."></textarea>
+
+                <span asp-validation-for="Content"
+                      class="text-danger"></span>
+            </div>
+
+            <!-- Expiration Date -->
+            <div class="form-group">
+                <label asp-for="ExpirationDate">
+                    Expiration Date (Optional)
+                </label>
+
+                <input asp-for="ExpirationDate"
+                       type="date"
+                       class="form-control" />
+
+                <span asp-validation-for="ExpirationDate"
+                      class="text-danger"></span>
+
+                <small>
+                    Select when this announcement should no longer be displayed.
+                </small>
+            </div>
+
+            <!-- Form Buttons -->
+            <div class="announcement-form-actions">
+
+                <button type="submit"
+                        class="announcement-submit-button">
+                    Submit for Review
+                </button>
+
+                <a href="/Announcement/Index"
+                   class="announcement-cancel-button">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
 }

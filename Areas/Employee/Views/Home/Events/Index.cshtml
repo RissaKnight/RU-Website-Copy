@@ -1,5 +1,110 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
+﻿@model IEnumerable<RU_ASP_Semester_Project.Models.Event>
+
 @{
+    ViewData["Title"] = "Events";
 }
+
+<div class="events-page">
+
+    <div class="events-page-header">
+        <div>
+            <h1>Campus Events</h1>
+            <p>
+                Stay up to date with upcoming campus events,
+                activities, and important dates.
+            </p>
+        </div>
+    </div>
+
+    <div class="events-list">
+
+        @if (Model != null && Model.Any())
+        {
+            @foreach (var campusEvent in Model)
+            {
+                <div class="event-card">
+
+                    <div class="event-card-content">
+
+                        <h2>@campusEvent.EventName</h2>
+
+                        <p>@campusEvent.Description</p>
+
+                        <div class="event-details">
+
+                            <p>
+                                <strong>Date:</strong>
+                                @campusEvent.StartTime.ToString("MMMM dd, yyyy")
+                            </p>
+
+                            @if (campusEvent.IsAllDay)
+                            {
+                                <p><strong>Time:</strong> All Day</p>
+                            }
+                            else
+                            {
+                                <p>
+                                    <strong>Time:</strong>
+                                    @campusEvent.StartTime.ToString("h:mm tt")
+                                    -
+                                    @campusEvent.EndTime.ToString("h:mm tt")
+                                </p>
+                            }
+
+                            <p>
+                                <strong>Location:</strong>
+                                @(campusEvent.EventLocation?.LocationName ?? "Location to be announced")
+                            </p>
+
+                            @if (!string.IsNullOrEmpty(campusEvent.RoomNumber))
+                            {
+                                <p>
+                                    <strong>Room:</strong>
+                                    @campusEvent.RoomNumber
+                                </p>
+                            }
+
+                            @if (!string.IsNullOrEmpty(campusEvent.Category))
+                            {
+                                <p>
+                                    <strong>Category:</strong>
+                                    @campusEvent.Category
+                                </p>
+                            }
+
+                            @if (campusEvent.EventDepartment != null)
+                            {
+                                <p>
+                                    <strong>Department:</strong>
+                                    @campusEvent.EventDepartment.DepartmentName
+                                </p>
+                            }
+
+                            <p>
+                                <strong>Cost:</strong>
+                                @(campusEvent.EventCost == 0
+                                    ? "Free"
+                                    : campusEvent.EventCost.ToString("C"))
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            }
+        }
+        else
+        {
+            <div class="events-empty">
+                <h2>No Upcoming Events</h2>
+                <p>
+                    There are currently no published campus events.
+                    Please check back later.
+                </p>
+            </div>
+        }
+
+    </div>
+
+</div>

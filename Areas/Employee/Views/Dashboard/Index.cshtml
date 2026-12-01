@@ -1,0 +1,181 @@
+﻿@{
+    Layout = "~/Areas/Employee/Views/Shared/_EmployeeLayout.cshtml";
+}
+
+@model RU_ASP_Semester_Project.ViewModels.EmployeeDashboardViewModel
+
+@{
+    ViewData["Title"] = "Employee Dashboard";
+}
+
+@section Styles {
+    <link rel="stylesheet"
+          href="~/css/student.css"
+          asp-append-version="true" />
+}
+
+<div class="student-dashboard">
+
+    <div class="student-dashboard-heading">
+        <h1>Employee Dashboard</h1>
+        <p>
+            Welcome, @Model.Employee?.FirstName @Model.Employee?.LastName!
+        </p>
+    </div>
+
+    <div class="student-dashboard-content">
+
+        <!-- Employee Information -->
+        <div class="student-dashboard-card">
+            <h2>My Information</h2>
+
+            @if (!string.IsNullOrWhiteSpace(Model.Employee?.JobTitle))
+            {
+                <p>
+                    <strong>Job Title:</strong>
+                    @Model.Employee.JobTitle
+                </p>
+            }
+
+            @if (Model.Employee?.Department != null)
+            {
+                <p>
+                    <strong>Department:</strong>
+                    @Model.Employee.Department.DepartmentName
+                </p>
+            }
+        </div>
+
+        <!-- Announcements -->
+        <div class="student-dashboard-card">
+            <h2>Announcements</h2>
+
+            @if (Model.Announcements.Any())
+            {
+                @foreach (var announcement in Model.Announcements)
+                {
+                    <div class="student-announcement">
+
+                        <h3>@announcement.Title</h3>
+
+                        @if (!string.IsNullOrWhiteSpace(announcement.Content))
+                        {
+                            <p>@announcement.Content</p>
+                        }
+
+                        @if (!string.IsNullOrWhiteSpace(announcement.ImagePath))
+                        {
+                            <img src="@announcement.ImagePath"
+                                 alt="@announcement.AnnouncementImageDisplayName"
+                                 class="student-announcement-image" />
+                        }
+
+                        @if (announcement.PublishedDate.HasValue)
+                        {
+                            <p>
+                                <small>
+                                    Published:
+                                    @announcement.PublishedDate.Value.ToString("MMMM dd, yyyy")
+                                </small>
+                            </p>
+                        }
+
+                    </div>
+                }
+            }
+            else
+            {
+                <p>There are currently no announcements.</p>
+            }
+        </div>
+
+        <!-- Upcoming Events -->
+        <div class="student-dashboard-card">
+            <h2>Upcoming Events</h2>
+
+            @if (Model.Events.Any())
+            {
+                @foreach (var campusEvent in Model.Events)
+                {
+                    <div class="student-announcement">
+
+                        <h3>@campusEvent.EventName</h3>
+
+                        @if (!string.IsNullOrWhiteSpace(campusEvent.Description))
+                        {
+                            <p>@campusEvent.Description</p>
+                        }
+
+                        <p>
+                            <small>
+                                Date:
+                                @campusEvent.StartTime.ToString("MMMM dd, yyyy")
+                            </small>
+                        </p>
+
+                        @if (!campusEvent.IsAllDay)
+                        {
+                            <p>
+                                <small>
+                                    Time:
+                                    @campusEvent.StartTime.ToString("h:mm tt")
+                                    -
+                                    @campusEvent.EndTime.ToString("h:mm tt")
+                                </small>
+                            </p>
+                        }
+
+                    </div>
+                }
+            }
+            else
+            {
+                <p>There are currently no upcoming events.</p>
+            }
+        </div>
+
+        <!-- News & Happenings -->
+        <div class="student-dashboard-card">
+            <h2>News &amp; Happenings</h2>
+
+            @if (Model.News.Any())
+            {
+                @foreach (var newsItem in Model.News)
+                {
+                    <div class="student-announcement">
+
+                        <h3>@newsItem.Title</h3>
+
+                        @if (!string.IsNullOrWhiteSpace(newsItem.Content))
+                        {
+                            <p>@newsItem.Content</p>
+                        }
+
+                        @if (!string.IsNullOrWhiteSpace(newsItem.NewsImagePath))
+                        {
+                            <img src="@newsItem.NewsImagePath"
+                                 alt="@newsItem.NewsImageDisplayName"
+                                 class="student-announcement-image" />
+                        }
+
+                        @if (newsItem.PublishedDate.HasValue)
+                        {
+                            <p>
+                                <small>
+                                    Published:
+                                    @newsItem.PublishedDate.Value.ToString("MMMM dd, yyyy")
+                                </small>
+                            </p>
+                        }
+
+                    </div>
+                }
+            }
+            else
+            {
+                <p>There is currently no news to display.</p>
+            }
+        </div>
+
+    </div>
+</div>

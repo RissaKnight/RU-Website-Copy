@@ -1,0 +1,53 @@
+﻿@model RU_ASP_Semester_Project.Models.Student
+
+@{
+    Layout = "~/Areas/Student/Views/Shared/_StudentLayout.cshtml";
+    ViewData["Title"] = "Academic Programs";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/student.css" asp-append-version="true" />
+}
+
+<div class="student-dashboard">
+
+    <div class="student-dashboard-heading">
+        <h1>Academic Programs</h1>
+        <p>View your assigned academic program and department.</p>
+    </div>
+
+    <div class="student-dashboard-content">
+
+        <div class="student-dashboard-card">
+            <h2>My Academic Program</h2>
+
+            @if (Model.Program != null)
+            {
+                <h3>@Model.Program.ProgramName</h3>
+
+                @if (!string.IsNullOrWhiteSpace(Model.Program.ProgramDescription))
+                {
+                    <p>@Model.Program.ProgramDescription</p>
+                }
+            }
+            else
+            {
+                <p>You do not currently have an academic program assigned.</p>
+            }
+        </div>
+
+        <div class="student-dashboard-card">
+            <h2>Department</h2>
+
+            @if (Model.Program?.Department != null)
+            {
+                <h3>@Model.Program.Department.DepartmentName</h3>
+            }
+            else
+            {
+                <p>No department information is currently available.</p>
+            }
+        </div>
+
+    </div>
+</div>

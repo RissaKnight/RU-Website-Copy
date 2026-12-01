@@ -1,0 +1,889 @@
+﻿
+/* ============================= */
+/* GENERAL                       */
+/* ============================= */
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+main {
+    flex: 1;
+}
+
+/* ============================= */
+/* HEADER                        */
+/* ============================= */
+
+.ru-header {
+    background-color: #f7f7f7;
+    min-height: 90px;
+    position: relative;
+    z-index: 1000;
+    padding: 15px 35px; /* Padding moved to the outer shell */
+}
+
+.header-container {
+    max-width: 1400px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    /* Removed padding from here so it aligns exactly with the 1400px edge */
+}
+
+.ru-brand a {
+    color: #000;
+    text-decoration: none;
+    font-size: 23px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+/* ============================= */
+/* TOP NAVIGATION                */
+/* ============================= */
+
+.toparea {
+    width: 100%;
+    background-color: #444444;
+    color: #ccc;
+    padding: 10px 35px;
+    font-size: 13px;
+}
+
+.toparea-container {
+    max-width: 1400px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.toparea-left,
+.toparea-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.toparea a {
+    color: white;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+    .toparea a:hover {
+        color: #b8d4f3;
+        text-decoration: underline;
+    }
+
+/* SEARCH */
+
+.toparea form {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.toparea input {
+    padding: 6px 10px;
+    border: none;
+    border-radius: 3px;
+    width: 140px;
+}
+
+.toparea button {
+    padding: 6px 10px;
+    border: none;
+    background-color: #5a4099;
+    color: #ffffff;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+    .toparea button:hover {
+        background-color: white;
+        color: #5a4099;
+    }
+
+/* ============================= */
+/* MEDIUM SCREENS                */
+/* ============================= */
+
+@media (max-width: 991px) {
+
+    .toparea-container {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .toparea-left,
+    .toparea-right {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+}
+
+/* ============================= */
+/* SMALL SCREENS                 */
+/* ============================= */
+
+@media (max-width: 600px) {
+
+    .toparea {
+        padding: 12px 15px;
+    }
+
+    .toparea-container {
+        align-items: stretch;
+    }
+
+    .toparea-left,
+    .toparea-right {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .toparea form {
+        width: 100%;
+    }
+
+    .toparea input {
+        flex: 1;
+        min-width: 0;
+    }
+}
+
+/* ============================= */
+/* MAIN NAVIGATION                */
+/* ============================= */
+
+.ru-navigation {
+    display: flex;
+    align-items: center;
+    background-color: transparent; /* Fixed light gray clash */
+}
+
+.mainNav {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    background-color: transparent; /* Fixed white boxes clash */
+}
+
+    .mainNav > li {
+        position: relative; /* CRITICAL: Anchors the absolute dropdown to this button */
+    }
+
+        /* MAIN NAVIGATION LINKS AND BUTTONS */
+        .mainNav > li > a,
+        .mainNav > li > .nav-dropdown-toggle {
+            display: block;
+            color: #000;
+            text-decoration: none;
+            padding: 18px 12px;
+            font-size: 12px;
+            font-weight: 600;
+            background: transparent;
+            border: none;
+            font-family: inherit;
+            cursor: pointer;
+            width: 100%;
+            text-align: left;
+            text-transform: uppercase
+        }
+
+            /* ROCKFORD PURPLE HOVER & ACTIVE STATE */
+            .mainNav > li > a:hover,
+            .mainNav > li > .nav-dropdown-toggle:hover,
+            .mainNav > li.is-open > .nav-dropdown-toggle {
+                background-color: #53369a;
+                color: #fff;
+            }
+
+        /* DROPDOWN CLOSED BY DEFAULT */
+        .mainNav > li.has-dropdown > .dropdown {
+            display: none;
+        }
+
+        /* DROPDOWN OPEN WHEN CLICKED */
+        .mainNav > li.has-dropdown.is-open > .dropdown {
+            display: block;
+        }
+
+/* ARROW ANIMATION */
+.nav-dropdown-toggle span {
+    display: inline-block;
+    transition: transform 0.1s ease;
+}
+
+.has-dropdown.is-open .nav-dropdown-toggle span {
+    transform: rotate(180deg);
+}
+
+/* ============================= */
+/* DROPDOWN MENUS                */
+/* ============================= */
+.dropdown {
+    display: none;
+    position: absolute !important; /* CRITICAL: Forces dropdown to float over content */
+    top: 100%;
+    left: 0;
+    min-width: 250px;
+    max-height: 75vh;
+    overflow-y: auto;
+    background-color: #fff;
+    list-style: none;
+    padding: 8px 0;
+    margin: 0;
+    box-shadow: 0 5px 15px rgba(0,0,0,.2);
+    z-index: 1000;
+}
+
+    /* DROPDOWN LINKS */
+
+    .dropdown li a {
+        display: block;
+        color: #000;
+        background-color: #fff;
+        text-decoration: none;
+        padding: 11px 12px;
+        font-weight: 600;
+        font-size: 12px;
+        text-transform: capitalize;
+    }
+
+        /* DROPDOWN HOVER */
+
+        .dropdown li a:hover {
+            background-color: #5a4099;
+            color: #fff;
+        }
+
+/* DROPDOWN HEADINGS */
+
+.dropdown-heading {
+    color: #777;
+    background-color: #fff;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 13px 16px 7px;
+    border-bottom: 1px solid #ddd;
+}
+
+
+/* ============================= */
+/* HAMBURGER MENU                */
+/* ============================= */
+
+.menu-toggle {
+    display: none;
+}
+
+.hamburger {
+    display: none;
+    cursor: pointer;
+}
+
+    .hamburger span {
+        display: block;
+        width: 28px;
+        height: 3px;
+        background-color: #444444;
+        margin: 5px;
+    }
+
+
+/* ============================= */
+/* FOOTER                        */
+/* ============================= */
+
+.ru-footer {
+    background: linear-gradient(135deg, #6c46ba, #53369a, #362366);
+    color: white;
+    margin-top: 50px;
+    padding-top: 40px;
+    padding-bottom: 0px;
+    font-size: 12px;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+    max-width: 1400px; /* Matches the top header width */
+    margin: auto;
+    padding: 0 35px 30px;
+    text-align: left;
+    align-items: start; /* Centers vertically */
+}
+
+.footer-column h3 {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.footer-column p {
+    font-size: 12px;
+    line-height: 1.4;
+    margin-bottom: 10px;
+}
+
+.footer-column ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+    .footer-column ul li {
+        margin-bottom: 5px; /* Tighter line gaps for links */
+    }
+
+.footer-column a {
+    display: inline-block;
+    color: white;
+    text-decoration: none;
+    font-size: 12px;
+}
+
+    .footer-column a:hover {
+        color: #b8d4f3;
+        text-decoration: underline;
+    }
+
+/* BACK TO TOP */
+.back-top {
+    text-align: center;
+    padding: 10px;
+}
+
+    .back-top a {
+        color: white;
+        text-decoration: none;
+        font-size: 12px;
+    }
+
+        .back-top a:hover {
+            text-decoration: underline;
+        }
+
+/* COPYRIGHT SECTION */
+.copyright {
+    background-color: #2e1d55; /* Darker accent for the bottom strip */
+    padding: 20px 20px;
+}
+
+.copyright-content {
+    max-width: 1400px;
+    margin: auto;
+    display: flex;
+    flex-direction: column; /* Stacks copyright and icons vertically */
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+}
+
+    .copyright-content p {
+        margin: 0;
+        font-size: 12px;
+    }
+
+/* SOCIAL MEDIA LINKS */
+.social-icons {
+    display: flex;
+    flex-direction: column; /* Stacks links vertically */
+    gap: 8px; /* Tighter spacing to match the other columns */
+}
+
+    .social-icons a {
+        display: flex;
+        align-items: center;
+        gap: 12px; /* Space between the icon and the text */
+        color: white;
+        text-decoration: none;
+        font-size: 12px; /* Matches your updated footer text */
+        transition: color 0.2s ease;
+    }
+
+        .social-icons a i {
+            font-size: 16px; /* Keeps the icons slightly larger than the text */
+            width: 20px; /* Fixed width ensures the text labels align perfectly */
+            text-align: center;
+        }
+
+        .social-icons a:hover {
+            color: #b8d4f3;
+        }
+
+
+/* ============================= */
+/* MOBILE NAVIGATION              */
+/* ============================= */
+
+@media (max-width: 1100px) {
+
+    /* KEEP LOGO AND HAMBURGER ON SAME LINE */
+    .ru-header {
+        display: flex;
+        flex-wrap: wrap;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 20px;
+    }
+
+    /* LOGO LEFT */
+    .ru-brand {
+        flex: 0 0 auto;
+    }
+
+    /* HAMBURGER RIGHT */
+    .ru-navigation {
+        display: flex;
+        flex: 0 0 auto;
+        width: auto;
+        align-items: center;
+        justify-content: flex-end;
+        margin-left: auto;
+        background-color: #d6d6d6;
+    }
+
+    /* SHOW HAMBURGER */
+    .hamburger {
+        display: block;
+        cursor: pointer;
+        padding: 10px;
+        margin: 0;
+    }
+
+    /* HIDE NORMAL NAVIGATION */
+    .mainNav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        background-color: #fff;
+        padding: 0;
+        margin: 0;
+    }
+
+    /* SHOW NAVIGATION WHEN HAMBURGER IS CLICKED */
+    .menu-toggle:checked ~ .mainNav {
+        display: flex;
+    }
+
+    /* NAVIGATION ITEMS */
+    .mainNav > li {
+        width: 100%;
+    }
+
+        .mainNav > li > a,
+        .mainNav > li > .nav-dropdown-toggle {
+            width: 100%;
+            padding: 14px 20px;
+        }
+
+    /* SUBMENUS */
+    .dropdown {
+        position: static;
+        width: 100%;
+        min-width: 0;
+        max-height: none;
+        background-color: #fff;
+        box-shadow: none;
+    }
+
+        .dropdown li a {
+            color: #000;
+            background-color: #fff;
+        }
+
+    .dropdown-heading {
+        color: #777;
+        background-color: #fff;
+    }
+}
+
+
+/* ============================= */
+/* TABLET FOOTER                 */
+/* ============================= */
+
+@media (max-width: 768px) {
+
+    .footer-content {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .copyright-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .social-icons {
+        justify-content: center;
+    }
+}
+
+/* ============================= */
+/* SMALL SCREEN                  */
+/* ============================= */
+
+@media (max-width: 600px) {
+
+    .footer-content {
+        grid-template-columns: 1fr;
+    }
+
+    .ru-brand a {
+        font-size: 19px;
+    }
+}
+
+/* ============================= */
+/* ALUMNI DROPDOWN POSITION       */
+/* ============================= */
+
+@media (min-width: 1101px) {
+    #alumni-dropdown {
+        left: auto;
+        right: 0;
+    }
+}
+
+/* ============================= */
+/* HOMEPAGE SHARED CONTAINER     */
+/* ============================= */
+.ru-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 35px;
+}
+
+/* ============================= */
+/* 1. HERO SLIDER                */
+/* ============================= */
+.hero-slide {
+    position: relative;
+    height: 580px;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #fff;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(rgba(30, 18, 56, 0.45), rgba(30, 18, 56, 0.65));
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 820px;
+    padding: 0 25px;
+}
+
+    .hero-content h1 {
+        font-size: 48px;
+        font-weight: 700;
+        margin-bottom: 16px;
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    }
+
+    .hero-content p {
+        font-size: 19px;
+        margin-bottom: 28px;
+        line-height: 1.5;
+    }
+
+.ru-btn-primary {
+    display: inline-block;
+    background-color: #53369a;
+    color: #fff;
+    text-decoration: none;
+    padding: 14px 32px;
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: 4px;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+    .ru-btn-primary:hover {
+        background-color: #3d2675;
+        color: #fff;
+        transform: translateY(-2px);
+    }
+
+/* ============================= */
+/* 2. FOUR-BLOCK CTA GRID        */
+/* ============================= */
+.ru-cta-section {
+    padding: 60px 0;
+    background-color: #f9f9fb;
+}
+
+.cta-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+}
+
+.cta-card {
+    position: relative;
+    height: 220px;
+    border-radius: 6px;
+    overflow: hidden;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.cta-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(108, 70, 186, 0.82), rgba(54, 35, 102, 0.88));
+    transition: opacity 0.25s ease;
+}
+
+.cta-title {
+    position: relative;
+    z-index: 2;
+    color: #fff;
+    font-size: 20px;
+    font-weight: 700;
+    text-align: center;
+    padding: 0 15px;
+    letter-spacing: 0.4px;
+}
+
+.cta-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 24px rgba(83, 54, 154, 0.3);
+}
+
+    .cta-card:hover .cta-overlay {
+        opacity: 0.72;
+    }
+
+/* ============================= */
+/* 3. PARALLAX PROGRAMS CTA      */
+/* ============================= */
+.ru-parallax-cta {
+    position: relative;
+    min-height: 400px;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed; /* Parallax effect */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #fff;
+    padding: 60px 25px;
+}
+
+.parallax-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(46, 29, 85, 0.72);
+}
+
+.parallax-content {
+    position: relative;
+    z-index: 2;
+    max-width: 780px;
+}
+
+    .parallax-content h2 {
+        font-size: 38px;
+        font-weight: 700;
+        margin-bottom: 12px;
+    }
+
+    .parallax-content p {
+        font-size: 20px;
+        margin-bottom: 28px;
+    }
+
+.ru-btn-outline {
+    display: inline-block;
+    border: 2px solid #fff;
+    color: #fff;
+    text-decoration: none;
+    padding: 12px 30px;
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: 4px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+    .ru-btn-outline:hover {
+        background-color: #fff;
+        color: #53369a;
+    }
+
+/* ============================= */
+/* 4. LATEST NEWS SECTION        */
+/* ============================= */
+.ru-news-section {
+    padding: 70px 0 30px;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 30px;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 12px;
+}
+
+    .section-header h2 {
+        font-size: 30px;
+        font-weight: 700;
+        color: #2e1d55;
+        margin: 0;
+    }
+
+.view-all-link {
+    color: #53369a;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+    .view-all-link:hover {
+        text-decoration: underline;
+    }
+
+.news-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+}
+
+.news-card {
+    background: #fff;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+    .news-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    }
+
+.news-img {
+    height: 200px;
+    background-size: cover;
+    background-position: center;
+}
+
+.news-body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.news-date {
+    font-size: 12px;
+    color: #777;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+}
+
+.news-body h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #222;
+    margin-bottom: 10px;
+    line-height: 1.35;
+}
+
+.news-body p {
+    font-size: 14px;
+    color: #555;
+    line-height: 1.5;
+    margin-bottom: 16px;
+    flex: 1;
+}
+
+.news-read-more {
+    color: #53369a;
+    font-weight: 600;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+    .news-read-more:hover {
+        text-decoration: underline;
+    }
+
+/* ============================= */
+/* HOMEPAGE RESPONSIVE           */
+/* ============================= */
+@media (max-width: 991px) {
+    .cta-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .news-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-content h1 {
+        font-size: 34px;
+    }
+
+    .ru-parallax-cta {
+        background-attachment: scroll; /* Prevents mobile Safari parallax glitches */
+    }
+}
+
+@media (max-width: 600px) {
+    .cta-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-slide {
+        height: 440px;
+    }
+
+    .ru-container {
+        padding: 0 20px;
+    }
+}

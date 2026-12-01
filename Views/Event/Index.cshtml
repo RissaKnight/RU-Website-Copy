@@ -1,8 +1,156 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@model IEnumerable<RU_ASP_Semester_Project.Models.Event>
+
+@{
+    ViewData["Title"] = "Events";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Events</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="announcement-page">
+
+    <!-- PAGE HEADER -->
+    <div class="announcement-page-header">
+
+        <div>
+
+            <!-- BREADCRUMB -->
+            <div class="blog-breadcrumb">
+
+                <a asp-controller="Home"
+                   asp-action="Index">
+                    Rockford.edu
+                </a>
+
+                / Campus Events
+
+            </div>
+
+            <h1>Campus Events</h1>
+
+            <p>
+                Stay up to date with upcoming campus events,
+                activities, and important dates.
+            </p>
+
+        </div>
+
+        <!-- SUBMIT EVENT BUTTON -->
+        <a asp-controller="Event"
+           asp-action="Create"
+           class="announcement-submit-button">
+            + Submit an Event
+        </a>
+
+    </div>
+
+    <!-- EVENTS LIST -->
+    <div class="announcement-list">
+
+        @if (Model != null && Model.Any())
+        {
+            @foreach (var campusEvent in Model)
+            {
+                <div class="announcement">
+
+                    <!-- EVENT TITLE -->
+                    <h3>
+                        @campusEvent.EventName
+                    </h3>
+
+                    <!-- EVENT DESCRIPTION -->
+                    @if (!string.IsNullOrWhiteSpace(campusEvent.Description))
+                    {
+                        <p>
+                            @campusEvent.Description
+                        </p>
+                    }
+
+                    <!-- EVENT DETAILS -->
+                    <div class="event-details">
+
+                        <!-- DATE -->
+                        <p>
+                            <strong>Date:</strong>
+                            @campusEvent.StartTime.ToString("MMMM dd, yyyy")
+                        </p>
+
+                        <!-- TIME -->
+                        @if (campusEvent.IsAllDay)
+                        {
+                            <p>
+                                <strong>Time:</strong>
+                                All Day
+                            </p>
+                        }
+                        else
+                        {
+                            <p>
+                                <strong>Time:</strong>
+                                @campusEvent.StartTime.ToString("h:mm tt")
+                                -
+                                @campusEvent.EndTime.ToString("h:mm tt")
+                            </p>
+                        }
+
+                        <!-- LOCATION -->
+                        <p>
+                            <strong>Location:</strong>
+                            @(campusEvent.EventLocation?.LocationName
+                                ?? "Location to be announced")
+                        </p>
+
+                        <!-- ROOM -->
+                        @if (!string.IsNullOrWhiteSpace(campusEvent.RoomNumber))
+                        {
+                            <p>
+                                <strong>Room:</strong>
+                                @campusEvent.RoomNumber
+                            </p>
+                        }
+
+                        <!-- CATEGORY -->
+                        @if (!string.IsNullOrWhiteSpace(campusEvent.Category))
+                        {
+                            <p>
+                                <strong>Category:</strong>
+                                @campusEvent.Category
+                            </p>
+                        }
+
+                        <!-- DEPARTMENT -->
+                        @if (campusEvent.EventDepartment != null)
+                        {
+                            <p>
+                                <strong>Department:</strong>
+                                @campusEvent.EventDepartment.DepartmentName
+                            </p>
+                        }
+
+                        <!-- COST -->
+                        <p>
+                            <strong>Cost:</strong>
+                            @(campusEvent.EventCost == 0
+                                ? "Free"
+                                : campusEvent.EventCost.ToString("C"))
+                        </p>
+
+                    </div>
+
+                </div>
+            }
+        }
+        else
+        {
+            <div class="announcement-empty">
+
+                <h3>No Upcoming Events</h3>
+
+                <p>
+                    There are currently no published campus events.
+                    Please check back later.
+                </p>
+
+            </div>
+        }
+
+    </div>
+
 </div>

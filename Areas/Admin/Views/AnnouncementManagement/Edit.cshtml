@@ -1,0 +1,81 @@
+﻿@model RU_ASP_Semester_Project.Models.Announcement
+
+@{
+    ViewData["Title"] = "Edit Announcement";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+
+}
+
+<div class="admin-announcement-page">
+
+    <h1>Edit Announcement</h1>
+
+    <p>Make corrections to this announcement before approving it.</p>
+
+    <div class="admin-announcement-card">
+
+        <form asp-area="Admin"
+              asp-controller="AnnouncementManagement"
+              asp-action="Edit"
+              asp-route-id="@Model.AnnouncementId"
+              method="post">
+
+            @Html.AntiForgeryToken()
+
+            <input type="hidden" asp-for="AnnouncementId" />
+
+            <div class="form-group">
+                <label asp-for="Title">Announcement Title</label>
+
+                <input asp-for="Title" class="form-control" />
+
+                <span asp-validation-for="Title"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Content">Announcement Details</label>
+
+                <textarea asp-for="Content"
+                          class="form-control"
+                          rows="8"></textarea>
+
+                <span asp-validation-for="Content"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="ExpirationDate">Expiration Date</label>
+
+                <input asp-for="ExpirationDate"
+                       type="date"
+                       class="form-control" />
+
+                <span asp-validation-for="ExpirationDate"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="admin-announcement-actions">
+
+                <button type="submit">
+                    Save Changes
+                </button>
+
+                <a asp-area="Admin"
+                   asp-controller="AnnouncementManagement"
+                   asp-action="Details"
+                   asp-route-id="@Model.AnnouncementId">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

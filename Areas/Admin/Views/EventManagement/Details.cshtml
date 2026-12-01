@@ -1,0 +1,191 @@
+﻿@model RU_ASP_Semester_Project.Models.Event
+
+@{
+    ViewData["Title"] = "Review Event";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+
+}
+
+<div class="admin-announcement-page">
+
+    <a asp-area="Admin"
+       asp-controller="EventManagement"
+       asp-action="Index">
+        ← Back to Pending Events
+    </a>
+
+    <h1>Review Event</h1>
+
+    <div class="admin-announcement-card">
+
+        <h2>@Model.EventName</h2>
+
+        <p>
+            <strong>Status:</strong> @Model.Status
+        </p>
+
+        <p>
+            <strong>Submitted By:</strong> @(Model.SubmittedBy ?? "Unknown")
+        </p>
+
+        <p>
+            <strong>Submitted Date:</strong>
+            @(Model.SubmittedDate?.ToString("MMMM dd, yyyy") ?? "Not available")
+        </p>
+
+        <hr />
+
+        <h3>Event Information</h3>
+
+        <p><strong>Description:</strong></p>
+        <p>@Model.Description</p>
+
+        <p>
+            <strong>Start Date:</strong>
+            @Model.StartTime.ToString("MMMM dd, yyyy")
+        </p>
+
+        <p>
+            <strong>End Date:</strong>
+            @Model.EndTime.ToString("MMMM dd, yyyy")
+        </p>
+
+        <p>
+            <strong>Time:</strong>
+            @if (Model.IsAllDay)
+            {
+                <span>All Day</span>
+            }
+            else
+            {
+                <span>
+                    @Model.StartTime.ToString("h:mm tt") -
+                    @Model.EndTime.ToString("h:mm tt")
+                </span>
+            }
+        </p>
+
+        <p>
+            <strong>Category:</strong>
+            @(Model.Category ?? "Not specified")
+        </p>
+
+        <p>
+            <strong>Tags:</strong>
+            @(Model.Tags ?? "None")
+        </p>
+
+        <p>
+            <strong>Location:</strong>
+            @(Model.EventLocation?.LocationName ?? "Not specified")
+        </p>
+
+        <p>
+            <strong>Address:</strong>
+            @(Model.EventLocation?.StreetAddress ?? "Not specified"),
+            @(Model.EventLocation?.City ?? ""),
+            @(Model.EventLocation?.State ?? ""),
+            @(Model.EventLocation?.ZipCode ?? "")
+        </p>
+
+        <p>
+            <strong>Room:</strong>
+            @(Model.RoomNumber ?? "Not specified")
+        </p>
+
+        <p>
+            <strong>Department:</strong>
+            @(Model.EventDepartment?.DepartmentName ?? "Not specified")
+        </p>
+
+        <p>
+            <strong>Audience:</strong>
+            @(Model.Audience ?? "Not specified")
+        </p>
+
+        <p>
+            <strong>Event Cost:</strong>
+            @(Model.EventCost == 0 ? "Free" : Model.EventCost.ToString("C"))
+        </p>
+
+        <p>
+            <strong>Event Status:</strong>
+            @Model.EventStatus
+        </p>
+
+        @if (!string.IsNullOrEmpty(Model.ExternalWebsite))
+        {
+            <p>
+                <strong>External Website:</strong>
+                <a href="@Model.ExternalWebsite" target="_blank">
+                    Visit Website
+                </a>
+            </p>
+        }
+
+        @if (!string.IsNullOrEmpty(Model.EventImagePath))
+        {
+            <div>
+                <strong>Event Image:</strong>
+                <p>@Model.EventImageDisplayName</p>
+                <img src="@Model.EventImagePath"
+                     alt="@Model.EventName"
+                     style="max-width: 350px; height: auto;" />
+            </div>
+        }
+
+        <hr />
+
+        <div class="admin-announcement-actions">
+
+            <a asp-area="Admin"
+               asp-controller="EventManagement"
+               asp-action="Edit"
+               asp-route-id="@Model.EventId">
+                Edit Event
+            </a>
+
+            @if (Model.Status == "Pending")
+            {
+                <form asp-area="Admin"
+                      asp-controller="EventManagement"
+                      asp-action="Approve"
+                      asp-route-id="@Model.EventId"
+                      method="post">
+
+                    <button type="submit">
+                        Approve Event
+                    </button>
+                </form>
+
+                <form asp-area="Admin"
+                      asp-controller="EventManagement"
+                      asp-action="Reject"
+                      asp-route-id="@Model.EventId"
+                      method="post">
+
+                    <button type="submit">
+                        Reject Event
+                    </button>
+                </form>
+            }
+
+            @if (Model.Status == "Approved")
+            {
+                <form asp-area="Admin"
+                      asp-controller="EventManagement"
+                      asp-action="Publish"
+                      asp-route-id="@Model.EventId"
+                      method="post">
+
+                    <button type="submit">
+                        Publish Event
+                    </button>
+                </form>
+            }
+
+        </div>
+
+    </div>
+
+</div>

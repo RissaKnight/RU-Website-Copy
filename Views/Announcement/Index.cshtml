@@ -1,8 +1,72 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@model IEnumerable<RU_ASP_Semester_Project.Models.Announcement>
+
+@{
+    ViewData["Title"] = "Announcements";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Announcement</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="announcement-page">
+
+    <div class="blog-breadcrumb">
+        <a asp-controller="Home" asp-action="Index">
+            Rockford.edu
+        </a>
+        / Campus Announcements
+    </div>
+
+    <div class="announcement-page-header">
+
+        <div>
+            <h1>Announcements</h1>
+            <p>
+                Stay up to date with the latest campus announcements
+                and important information.
+            </p>
+        </div>
+
+        <a asp-controller="Announcement"
+           asp-action="Create"
+           class="announcement-submit-button">
+            Submit an Announcement
+        </a>
+
+    </div>
+
+    <div class="announcement-list">
+
+        @if (Model != null && Model.Any())
+        {
+            @foreach (var announcement in Model)
+            {
+                <div class="announcement">
+
+                    <h3>@announcement.Title</h3>
+
+                    <p>@announcement.Content</p>
+
+                    <div class="announcement-date">
+                        @if (announcement.PublishedDate.HasValue)
+                        {
+                            <span>
+                                Published:
+                                @announcement.PublishedDate.Value.ToString("MMMM dd, yyyy")
+                            </span>
+                        }
+                    </div>
+
+                </div>
+            }
+        }
+        else
+        {
+            <div class="announcement-empty">
+                <h3>No Announcements Available</h3>
+                <p>
+                    There are currently no published announcements.
+                    Please check back later.
+                </p>
+            </div>
+        }
+
+    </div>
+
 </div>

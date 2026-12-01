@@ -1,0 +1,67 @@
+﻿@model RU_ASP_Semester_Project.Models.News
+
+@{
+    ViewData["Title"] = "Edit News";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+
+}
+
+<div class="admin-news-page">
+
+    <a asp-area="Admin"
+       asp-controller="NewsManagement"
+       asp-action="Details"
+       asp-route-id="@Model.NewsId">
+        ← Back to News Details
+    </a>
+
+    <h1>Edit News</h1>
+
+    <form asp-area="Admin"
+          asp-controller="NewsManagement"
+          asp-action="Edit"
+          asp-route-id="@Model.NewsId"
+          method="post">
+
+        @Html.AntiForgeryToken()
+
+        <input type="hidden" asp-for="NewsId" />
+
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <div class="form-group">
+            <label asp-for="Title">News Title</label>
+            <input asp-for="Title" class="form-control" />
+            <span asp-validation-for="Title" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Author">Author</label>
+            <input asp-for="Author" class="form-control" />
+            <span asp-validation-for="Author" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Content">News Content</label>
+            <textarea asp-for="Content"
+                      class="form-control"
+                      rows="8"></textarea>
+            <span asp-validation-for="Content" class="text-danger"></span>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit">
+                Save Changes
+            </button>
+
+            <a asp-area="Admin"
+               asp-controller="NewsManagement"
+               asp-action="Details"
+               asp-route-id="@Model.NewsId">
+                Cancel
+            </a>
+        </div>
+
+    </form>
+
+</div>

@@ -1,5 +1,53 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
+﻿@model RU_ASP_Semester_Project.Models.Department
+
 @{
+    ViewData["Title"] = "My Department";
+    Layout = "~/Areas/Employee/Views/Shared/_EmployeeLayout.cshtml";
 }
+
+<div class="student-dashboard">
+    <div class="student-dashboard-heading">
+        <h1>My Department</h1>
+        <p>Department information associated with your employee profile.</p>
+    </div>
+
+    <div class="student-dashboard-content">
+        <section class="student-dashboard-card">
+            <h2>@Model.DepartmentName</h2>
+
+            @if (!string.IsNullOrWhiteSpace(Model.DepartmentDescription))
+            {
+                <p>@Model.DepartmentDescription</p>
+            }
+
+            <dl>
+                <dt>Office Location</dt>
+                <dd>@(Model.OfficeLocation ?? "Not provided")</dd>
+
+                <dt>Phone Number</dt>
+                <dd>
+                    @if (!string.IsNullOrWhiteSpace(Model.PhoneNumber))
+                    {
+                        <a href="tel:@Model.PhoneNumber">@Model.PhoneNumber</a>
+                    }
+                    else
+                    {
+                        <span>Not provided</span>
+                    }
+                </dd>
+
+                <dt>Email</dt>
+                <dd>
+                    @if (!string.IsNullOrWhiteSpace(Model.Email))
+                    {
+                        <a href="mailto:@Model.Email">@Model.Email</a>
+                    }
+                    else
+                    {
+                        <span>Not provided</span>
+                    }
+                </dd>
+            </dl>
+        </section>
+    </div>
+</div>

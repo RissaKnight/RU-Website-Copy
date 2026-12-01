@@ -1,0 +1,375 @@
+﻿@model RU_ASP_Semester_Project.ViewModels.StudentHomeViewModel
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<main class="page">
+    <div class="container">
+
+        <!-- TOP SECTION -->
+        <section class="top-layout">
+
+            <!-- IMAGE SLIDER -->
+            <div class="slider"
+                 id="sliderImages"
+                 data-image-folder="@Url.Content("~/Images/Events/")">
+
+                <button class="slider-arrow prev" onclick="changeSlide(-1)">❮</button>
+
+                <button class="slider-arrow next" onclick="changeSlide(1)">❯</button>
+
+                <div class="indicators" id="indicators"></div>
+
+            </div>
+
+            <!-- ANNOUNCEMENTS -->
+            <div class="showcase">
+                <div class="showcase-header">
+                    <h2>MY ANNOUNCEMENTS</h2>
+                </div>
+
+                <div class="showcase-body">
+
+                    @if (Model.Announcements != null && Model.Announcements.Any())
+                    {
+                        @foreach (var announcement in Model.Announcements)
+                        {
+                            <div class="announcement">
+
+                                <h3>
+                                    @announcement.Title
+                                </h3>
+
+                                <p>@announcement.Content</p>
+
+                                @if (announcement.PublishedDate.HasValue)
+                                {
+                                    <p>
+                                        Published:
+                                        @announcement.PublishedDate.Value.ToString("MMMM dd, yyyy")
+                                    </p>
+                                }
+
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <div class="announcement">
+                            <p>There are currently no announcements available.</p>
+                        </div>
+                    }
+
+                    <a href="@Url.Action("Index", "Announcement", new { area = "" })"
+                       class="view-all">
+                        VIEW ALL
+                    </a>
+
+                </div>
+            </div>
+
+        </section>
+
+        <!-- BOTTOM THREE COLUMNS -->
+        <section class="bottom-layout">
+
+
+            <!-- CAMPUS BLOG -->
+            <div class="showcase">
+
+                <div class="showcase-header2">
+                    <h2>CAMPUS BLOG</h2>
+                </div>
+
+                <div class="showcase-body">
+
+                    @if (Model.Blogs != null && Model.Blogs.Any())
+                    {
+                        foreach (var blog in Model.Blogs)
+                        {
+                            <div class="dialog">
+                                <h3>
+                                    <a asp-area=""
+                                       asp-controller="Blog"
+                                       asp-action="Details"
+                                       asp-route-id="@blog.BlogId">
+                                        @blog.Title
+                                    </a>
+                                </h3>
+
+                                @if (!string.IsNullOrWhiteSpace(blog.Content))
+                                {
+                                    <p>@blog.Content</p>
+                                }
+
+                                @if (!string.IsNullOrWhiteSpace(blog.ImageUrl))
+                                {
+                                    <img src="@blog.ImageUrl"
+                                         alt="@blog.Title"
+                                         class="blog-image" />
+                                }
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <div class="dialog">
+                            <p>There are currently no blog posts available.</p>
+                        </div>
+                    }
+
+                    <a asp-area=""
+                       asp-controller="Blog"
+                       asp-action="Index"
+                       class="view-all">
+                        VIEW ALL
+                    </a>
+
+                </div>
+            </div>
+
+            <!-- CAMPUS EVENTS -->
+            <div class="showcase">
+
+                <div class="showcase-header3">
+                    <h2>CAMPUS EVENTS</h2>
+                </div>
+
+                <div class="showcase-body">
+
+                    <!-- EVENT CATEGORY TABS -->
+                    <div class="tabs">
+                        <button class="tab active" onclick="showEvents('all',this)">All</button>
+                        <button class="tab" onclick="showEvents('student',this)">Student Activities</button>
+                        <button class="tab" onclick="showEvents('athletics',this)">Athletics</button>
+                    </div>
+
+                    <!-- ALL EVENTS -->
+                    <div id="all" class="event-list active">
+
+                        @if (Model.Events != null && Model.Events.Any())
+                        {
+                            @foreach (var eventItem in Model.Events)
+                            {
+                                <div class="event">
+
+                                    <div class="event-date">
+                                        <span>@eventItem.StartTime.ToString("MMM")</span>
+                                        <span class="day">@eventItem.StartTime.ToString("dd")</span>
+                                    </div>
+
+                                    <div class="event-info">
+                                        <h3>
+                                            <a href="/Event/Index">@eventItem.EventName</a>
+                                        </h3>
+
+                                        @if (eventItem.IsAllDay)
+                                        {
+                                            <p>All Day</p>
+                                        }
+                                        else
+                                        {
+                                            <p>
+                                                @eventItem.StartTime.ToString("h:mm tt")
+                                                -
+                                                @eventItem.EndTime.ToString("h:mm tt")
+                                            </p>
+                                        }
+                                    </div>
+
+                                </div>
+                            }
+                        }
+                        else
+                        {
+                            <p>There are currently no upcoming events.</p>
+                        }
+
+                    </div>
+
+                    <!-- STUDENT ACTIVITIES -->
+                    <div id="student" class="event-list">
+
+                        @if (Model.Events != null && Model.Events.Any(e => e.Category == "Student Activities"))
+                        {
+                            @foreach (var eventItem in Model.Events.Where(e => e.Category == "Student Activities"))
+                            {
+                                <div class="event">
+
+                                    <div class="event-date">
+                                        <span>@eventItem.StartTime.ToString("MMM")</span>
+                                        <span class="day">@eventItem.StartTime.ToString("dd")</span>
+                                    </div>
+
+                                    <div class="event-info">
+                                        <h3>
+                                            <a href="/Event/Index">@eventItem.EventName</a>
+                                        </h3>
+
+                                        @if (eventItem.IsAllDay)
+                                        {
+                                            <p>All Day</p>
+                                        }
+                                        else
+                                        {
+                                            <p>
+                                                @eventItem.StartTime.ToString("h:mm tt")
+                                                -
+                                                @eventItem.EndTime.ToString("h:mm tt")
+                                            </p>
+                                        }
+                                    </div>
+
+                                </div>
+                            }
+                        }
+                        else
+                        {
+                            <p>There are currently no upcoming student activities.</p>
+                        }
+
+                    </div>
+
+                    <!-- ATHLETICS -->
+                    <div id="athletics" class="event-list">
+
+                        @if (Model.Events != null && Model.Events.Any(e => e.Category == "Athletics"))
+                        {
+                            @foreach (var eventItem in Model.Events.Where(e => e.Category == "Athletics"))
+                            {
+                                <div class="event">
+
+                                    <div class="event-date">
+                                        <span>@eventItem.StartTime.ToString("MMM")</span>
+                                        <span class="day">@eventItem.StartTime.ToString("dd")</span>
+                                    </div>
+
+                                    <div class="event-info">
+                                        <h3>
+                                            <a href="/Event/Index">@eventItem.EventName</a>
+                                        </h3>
+
+                                        @if (eventItem.IsAllDay)
+                                        {
+                                            <p>All Day</p>
+                                        }
+                                        else
+                                        {
+                                            <p>
+                                                @eventItem.StartTime.ToString("h:mm tt")
+                                                -
+                                                @eventItem.EndTime.ToString("h:mm tt")
+                                            </p>
+                                        }
+                                    </div>
+
+                                </div>
+                            }
+                        }
+                        else
+                        {
+                            <p>There are currently no upcoming athletics events.</p>
+                        }
+
+                    </div>
+
+                    <!-- VIEW ALL EVENTS -->
+                    <a href="/Event/Index" class="view-all">
+                        VIEW ALL
+                    </a>
+
+                </div>
+            </div>
+
+            <!-- STUDENT NEWS -->
+            <div class="showcase">
+
+                <div class="showcase-header4">
+                    <h2>STUDENT NEWS &amp; HAPPENINGS</h2>
+                </div>
+
+                <div class="showcase-body">
+
+                    @if (Model.News != null && Model.News.Any())
+                    {
+                        @foreach (var newsItem in Model.News)
+                        {
+                            <div class="dialog">
+
+                                <h3>
+                                    <a href="/NewsHappenings/Index">
+                                        @newsItem.Title
+                                    </a>
+                                </h3>
+
+                                @if (!string.IsNullOrEmpty(newsItem.NewsImagePath))
+                                {
+                                    <img src="@newsItem.NewsImagePath"
+                                         alt="@newsItem.NewsImageDisplayName"
+                                         class="news-image" />
+                                }
+
+                                <p>
+                                    @newsItem.Content
+                                </p>
+
+                                @if (newsItem.PublishedDate.HasValue)
+                                {
+                                    <small>
+                                        @newsItem.PublishedDate.Value.ToString("MMMM dd, yyyy")
+                                    </small>
+                                }
+
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <div class="dialog">
+                            <p>There are currently no news articles or happenings available.</p>
+                        </div>
+                    }
+
+                    <a href="/NewsHappenings/Index" class="view-all">
+                        VIEW ALL
+                    </a>
+
+                </div>
+            </div>
+
+
+        </section>
+
+    </div>
+</main>
+
+@* Javascript *@
+<script>
+    function showEvents(category, button) {
+
+        // Get all event lists
+        const lists = document.querySelectorAll('.event-list');
+
+        // Hide all event lists
+        lists.forEach(function(list) {
+            list.classList.remove('active');
+        });
+
+        // Remove active styling from all tabs
+        const tabs = document.querySelectorAll('.tabs .tab');
+
+        tabs.forEach(function(tab) {
+            tab.classList.remove('active');
+        });
+
+        // Show the selected event list
+        const selected = document.getElementById(category);
+
+        if (selected) {
+            selected.classList.add('active');
+        }
+
+        // Highlight the selected button
+        button.classList.add('active');
+    }
+</script>

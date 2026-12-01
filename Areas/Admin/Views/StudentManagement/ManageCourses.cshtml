@@ -1,0 +1,115 @@
+﻿@model RU_ASP_Semester_Project.ViewModels.ManageStudentCoursesViewModel
+
+@{
+    ViewData["Title"] = "Manage Student Courses";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container-fluid">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2>Manage Student Courses</h2>
+            <p class="text-muted mb-0">
+                Assign or remove courses for this student.
+            </p>
+        </div>
+
+        <a asp-area="Admin"
+           asp-controller="StudentManagement"
+           asp-action="Index"
+           class="btn btn-secondary">
+            Back to Students
+        </a>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <h5>Student Information</h5>
+
+            <p class="mb-1">
+                <strong>Name:</strong> @Model.StudentName
+            </p>
+
+            <p class="mb-0">
+                <strong>Academic Program:</strong>
+                @(Model.ProgramName ?? "No program assigned")
+            </p>
+        </div>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["SuccessMessage"]
+        </div>
+    }
+
+    <form asp-area="Admin"
+          asp-controller="StudentManagement"
+          asp-action="ManageCourses"
+          method="post">
+
+        @Html.AntiForgeryToken()
+
+        <input type="hidden" asp-for="StudentId" />
+
+        <div class="card shadow-sm">
+
+            <div class="card-header">
+                <h5 class="mb-0">Available Courses</h5>
+            </div>
+
+            <div class="card-body">
+
+                @if (Model.Courses.Any())
+                {
+                    <p class="text-muted">
+                        Select the courses this student should be enrolled in.
+                    </p>
+
+                    @for (int i = 0; i < Model.Courses.Count; i++)
+                    {
+                        <input type="hidden"
+                               asp-for="Courses[i].CourseId" />
+
+                        <input type="hidden"
+                               asp-for="Courses[i].CourseName" />
+
+                        <div class="form-check border-bottom py-3">
+
+                            <input class="form-check-input"
+                                   asp-for="Courses[i].IsSelected" />
+
+                            <label class="form-check-label"
+                                   asp-for="Courses[i].IsSelected">
+                                @Model.Courses[i].CourseName
+                            </label>
+
+                        </div>
+                    }
+                }
+                else
+                {
+                    <div class="alert alert-warning mb-0">
+                        No courses are currently available for this student's academic program.
+                    </div>
+                }
+
+            </div>
+
+            <div class="card-footer text-end">
+
+                <button type="submit"
+                        class="btn btn-primary"
+                    @(Model.Courses.Any() ? null : "disabled")>
+                    Save Course Assignments
+                </button>
+
+            </div>
+
+        </div>
+
+    </form>
+
+</div>

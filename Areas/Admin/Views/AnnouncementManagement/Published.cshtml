@@ -1,0 +1,79 @@
+﻿@model IEnumerable<RU_ASP_Semester_Project.Models.Announcement>
+
+@{
+    ViewData["Title"] = "Published Announcements";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+
+}
+
+<div class="admin-announcement-page">
+
+    <h1>Published Announcements</h1>
+
+    <p>View announcements that are currently published on the website.</p>
+
+    <div class="admin-announcement-links">
+
+        <a asp-area="Admin"
+           asp-controller="AnnouncementManagement"
+           asp-action="Index">
+            Pending Announcements
+        </a>
+
+        |
+
+        <a asp-area="Admin"
+           asp-controller="AnnouncementManagement"
+           asp-action="Approved">
+            Approved Announcements
+        </a>
+
+    </div>
+
+    @if (Model != null && Model.Any())
+    {
+        @foreach (var announcement in Model)
+        {
+            <div class="admin-announcement-card">
+
+                <h3>
+                    <a asp-area="Admin"
+                       asp-controller="AnnouncementManagement"
+                       asp-action="Details"
+                       asp-route-id="@announcement.AnnouncementId">
+                        @announcement.Title
+                    </a>
+                </h3>
+
+                <p>@announcement.Content</p>
+
+                <div class="admin-announcement-details">
+
+                    <p>
+                        Submitted By: @announcement.SubmittedBy
+                    </p>
+
+                    <p>
+                        Published Date:
+                        @announcement.PublishedDate?.ToString("MMMM dd, yyyy")
+                    </p>
+
+                    <p>
+                        Expires:
+                        @(announcement.ExpirationDate?.ToString("MMMM dd, yyyy") ?? "No expiration date")
+                    </p>
+
+                </div>
+
+            </div>
+        }
+    }
+    else
+    {
+        <div class="admin-announcement-empty">
+            <h3>No Published Announcements</h3>
+            <p>There are currently no published announcements.</p>
+        </div>
+    }
+
+</div>

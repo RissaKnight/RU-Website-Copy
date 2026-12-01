@@ -4,69 +4,111 @@
     ViewData["Title"] = "Submit News Item";
 }
 
-<div class="news-form-page">
+<div class="announcement-form-page">
 
-    <a href="/NewsHappenings/Index">
-        ← Back to News & Happenings
-    </a>
+    <div class="announcement-form-header">
 
-    <h1>Submit a News Item</h1>
+        <a href="/NewsHappenings/Index" class="back-link">
+            ← Back to News &amp; Happenings
+        </a>
 
-    <p>
-        Use this form to submit campus news or happenings.
-        Your submission will be reviewed by an administrator
-        before it is published.
-    </p>
+        <h1>Submit a News Item</h1>
 
-    <form asp-controller="NewsHappenings"
-          asp-action="NewsHappeningsForm"
-          method="post">
+        <p>
+            Use this form to submit campus news or happenings.
+            Your submission will be reviewed by an administrator before
+            it is published.
+        </p>
 
-        @Html.AntiForgeryToken()
+    </div>
 
-        <div asp-validation-summary="ModelOnly"
-             class="text-danger"></div>
+    <div class="announcement-form-container">
 
-        <div class="form-group">
-            <label asp-for="Title">News Title</label>
-            <input asp-for="Title"
-                   class="form-control"
-                   placeholder="Enter a news title" />
-            <span asp-validation-for="Title"
-                  class="text-danger"></span>
-        </div>
+        <form asp-controller="NewsHappenings"
+              asp-action="Create"
+              method="post">
 
-        <div class="form-group">
-            <label asp-for="Author">Author</label>
-            <input asp-for="Author"
-                   class="form-control"
-                   placeholder="Enter author name" />
-            <span asp-validation-for="Author"
-                  class="text-danger"></span>
-        </div>
+            @Html.AntiForgeryToken()
 
-        <div class="form-group">
-            <label asp-for="Content">News Content</label>
-            <textarea asp-for="Content"
-                      class="form-control"
-                      rows="8"
-                      placeholder="Enter the news article here..."></textarea>
-            <span asp-validation-for="Content"
-                  class="text-danger"></span>
-        </div>
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger"></div>
 
-        <div class="form-actions">
-            <button type="submit" class="news-submit-button">
-                Submit for Review
-            </button>
+            <!-- News Title -->
+            <div class="form-group">
+                <label asp-for="Title">News Title</label>
 
-            <a href="/NewsHappenings/Index"
-               class="news-cancel-button">
-                Cancel
-            </a>
-        </div>
+                <input asp-for="Title"
+                       class="form-control"
+                       placeholder="Enter a news title" />
 
-    </form>
+                <span asp-validation-for="Title"
+                      class="text-danger"></span>
+            </div>
+
+            <!-- Author -->
+            <div class="form-group">
+                <label asp-for="Author">Author</label>
+
+                <input asp-for="Author"
+                       class="form-control"
+                       placeholder="Enter author name" />
+
+                <span asp-validation-for="Author"
+                      class="text-danger"></span>
+            </div>
+
+            <!-- News Content -->
+            <div class="form-group">
+                <label asp-for="Content">News Content</label>
+
+                <textarea asp-for="Content"
+                          class="form-control"
+                          rows="8"
+                          placeholder="Enter the news article here..."></textarea>
+
+                <span asp-validation-for="Content"
+                      class="text-danger"></span>
+            </div>
+
+            <!-- Expiration Date -->
+            <div class="form-group">
+                <label asp-for="ExpirationDate">
+                    Expiration Date (Optional)
+                </label>
+
+                <input asp-for="ExpirationDate"
+                       type="date"
+                       class="form-control" />
+
+                <span asp-validation-for="ExpirationDate"
+                      class="text-danger"></span>
+
+                <small>
+                    Select when this news item should no longer be displayed.
+                </small>
+            </div>
+
+            <!-- Form Buttons -->
+            <div class="announcement-form-actions">
+
+                <button type="submit"
+                        class="announcement-submit-button">
+                    Submit for Review
+                </button>
+
+                <a href="/NewsHappenings/Index"
+                   class="announcement-cancel-button">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
 
 </div>
 
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

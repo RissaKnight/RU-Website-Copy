@@ -1,0 +1,70 @@
+﻿@model RU_ASP_Semester_Project.Models.Program
+
+@{
+    ViewData["Title"] = "Academic Program Details";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="admin-page">
+
+    <div class="admin-page-header">
+        <h1>Academic Program Details</h1>
+        <p>View the information for this academic program.</p>
+    </div>
+
+    <div class="admin-section">
+
+        <h2>Program Information</h2>
+
+        <dl class="row">
+
+            <dt class="col-sm-3">
+                Program ID
+            </dt>
+            <dd class="col-sm-9">
+                @Model.ProgramId
+            </dd>
+
+            <dt class="col-sm-3">
+                Program Name
+            </dt>
+            <dd class="col-sm-9">
+                @Model.ProgramName
+            </dd>
+
+            <dt class="col-sm-3">
+                Description
+            </dt>
+            <dd class="col-sm-9">
+                @(Model.ProgramDescription ?? "No description provided")
+            </dd>
+
+            <dt class="col-sm-3">
+                Department
+            </dt>
+            <dd class="col-sm-9">
+                @(Model.Department?.DepartmentName ?? "Not Assigned")
+            </dd>
+
+        </dl>
+
+        <hr />
+
+        <a asp-area="Admin"
+           asp-controller="ProgramManagement"
+           asp-action="Edit"
+           asp-route-id="@Model.ProgramId"
+           class="btn btn-primary">
+            Edit Academic Program
+        </a>
+
+        <a asp-area="Admin"
+           asp-controller="ProgramManagement"
+           asp-action="Index"
+           class="btn btn-secondary">
+            Back to Academic Programs
+        </a>
+
+    </div>
+
+</div>

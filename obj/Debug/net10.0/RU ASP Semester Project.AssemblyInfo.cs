@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("RU ASP Semester Project")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c28692e167895b6d47c3aaa1019ae3de0de278e5")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+01a966c475b027dbbd5ff399ece31219562b49ee")]
 [assembly: System.Reflection.AssemblyProductAttribute("RU ASP Semester Project")]
 [assembly: System.Reflection.AssemblyTitleAttribute("RU ASP Semester Project")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

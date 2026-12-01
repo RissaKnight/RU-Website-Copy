@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.EntityFrameworkCore;
 using RU_ASP_Semester_Project.Models;
+using RU_ASP_Semester_Project.ViewModels;
 using RU_ASP_Semester_Project.Data;
 
 namespace RU_ASP_Semester_Project.Controllers

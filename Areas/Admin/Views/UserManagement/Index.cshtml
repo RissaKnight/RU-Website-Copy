@@ -1,0 +1,57 @@
+﻿@model List<Microsoft.AspNetCore.Identity.IdentityUser>
+
+@{
+    ViewData["Title"] = "User Accounts";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+
+    var userRoles = ViewBag.UserRoles as Dictionary<string, string>;
+}
+
+<div class="container-fluid">
+    <h2>User Accounts</h2>
+    <p>View and manage system user accounts.</p>
+
+    <a asp-area="Admin"
+       asp-controller="UserManagement"
+       asp-action="Create"
+       class="btn btn-primary mb-3">
+        Create User
+    </a>
+    <a asp-area="Admin"
+       asp-controller="UserManagement"
+       asp-action="Roles"
+       class="btn btn-secondary mb-3">
+        Manage Roles
+    </a>
+    <a asp-area="Admin"
+       asp-controller="UserManagement"
+       asp-action="ResetPassword"
+       class="btn btn-warning mb-3">
+        Reset Password
+    </a>
+
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>Email</th>
+                <th>Phone Number</th>
+                <th>Role</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var user in Model)
+            {
+                <tr>
+                    <td>@user.Email</td>
+                    <td>@user.PhoneNumber</td>
+                    <td>
+                        @(userRoles != null && userRoles.ContainsKey(user.Id)
+                            ? userRoles[user.Id]
+                            : "No Role")
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,62 @@
+﻿@model IEnumerable<RU_ASP_Semester_Project.Models.Announcement>
+
+@{
+    ViewData["Title"] = "Expired Announcements";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="admin-announcement-page">
+
+    <h1>Expired Announcements</h1>
+
+    <p>These announcements have passed their expiration dates.</p>
+
+    @if (Model != null && Model.Any())
+    {
+        @foreach (var announcement in Model)
+        {
+            <div class="admin-announcement-card">
+
+                <h3>@announcement.Title</h3>
+
+                <p>@announcement.Content</p>
+
+                <div class="admin-announcement-details">
+                    <p>
+                        Expiration Date:
+                        @announcement.ExpirationDate?.ToString("MMMM dd, yyyy")
+                    </p>
+
+                    <p>
+                        Status: <strong class="text-danger">Expired</strong>
+                    </p>
+                </div>
+
+                <div class="admin-announcement-actions">
+                    <a asp-area="Admin"
+                       asp-controller="AnnouncementManagement"
+                       asp-action="Details"
+                       asp-route-id="@announcement.AnnouncementId">
+                        View Details
+                    </a>
+
+                    <a asp-area="Admin"
+                       asp-controller="AnnouncementManagement"
+                       asp-action="Edit"
+                       asp-route-id="@announcement.AnnouncementId">
+                        Edit Announcement
+                    </a>
+                </div>
+
+            </div>
+        }
+    }
+    else
+    {
+        <div class="admin-announcement-empty">
+            <h3>No Expired Announcements</h3>
+            <p>There are currently no expired announcements.</p>
+        </div>
+    }
+
+</div>

@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using RU_ASP_Semester_Project.Models;
+using RU_ASP_Semester_Project.ViewModels;
 using AcademicProgram = RU_ASP_Semester_Project.Models.Program;
 
 namespace RU_ASP_Semester_Project.Data
@@ -19,6 +20,8 @@ namespace RU_ASP_Semester_Project.Data
         public DbSet<Announcement> Announcements { get; set; }
         public DbSet<Blog> Blogs { get; set; }
         public DbSet<Course> Courses { get; set; }
+        public DbSet<Enrollment> Enrollments { get; set; }
+        public DbSet<Grade> Grades { get; set; }
         public DbSet<Department> Departments { get; set; }
         public DbSet<Employee> Employees { get; set; }
         public DbSet<Event> Events { get; set; }
@@ -68,6 +71,33 @@ namespace RU_ASP_Semester_Project.Data
                 .HasOne(s => s.User)
                 .WithOne()
                 .HasForeignKey<Student>(s => s.StudentId);
+
+            // Connect Enrollment to Student
+            builder.Entity<Enrollment>()
+                .HasOne(e => e.Student)
+                .WithMany()
+                .HasForeignKey(e => e.StudentId);
+
+            // Connect Enrollment to Course
+            builder.Entity<Enrollment>()
+                .HasOne(e => e.Course)
+                .WithMany()
+                .HasForeignKey(e => e.CourseId);
+
+            // Prevent duplicate course enrollments
+            builder.Entity<Enrollment>()
+                .HasIndex(e => new { e.StudentId, e.CourseId })
+                .IsUnique();
+
+            builder.Entity<Grade>()
+                 .HasOne(g => g.Student)
+                 .WithMany()
+                 .HasForeignKey(g => g.StudentId);
+
+            builder.Entity<Grade>()
+                .HasOne(g => g.Course)
+                .WithMany()
+                .HasForeignKey(g => g.CourseId);
         }
     }
 }

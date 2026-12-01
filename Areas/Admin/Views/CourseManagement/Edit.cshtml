@@ -1,0 +1,93 @@
+﻿@model RU_ASP_Semester_Project.Models.Course
+
+@{
+    ViewData["Title"] = "Edit Course";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="admin-page">
+
+    <div class="admin-page-header">
+        <h1>Edit Course</h1>
+        <p>Update the course information.</p>
+    </div>
+
+    <div class="admin-section">
+
+        <form asp-area="Admin"
+              asp-controller="CourseManagement"
+              asp-action="Edit"
+              asp-route-id="@Model.CourseId"
+              method="post">
+
+            @Html.AntiForgeryToken()
+
+            <input type="hidden" asp-for="CourseId" />
+
+            <div asp-validation-summary="All" class="text-danger"></div>
+
+            <h2>Course Information</h2>
+
+            <div class="mb-3">
+                <label asp-for="CourseName" class="form-label">
+                    Course Name
+                </label>
+
+                <input asp-for="CourseName" class="form-control" />
+
+                <span asp-validation-for="CourseName"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="CourseDescription" class="form-label">
+                    Course Description
+                </label>
+
+                <textarea asp-for="CourseDescription"
+                          class="form-control"
+                          rows="4"></textarea>
+
+                <span asp-validation-for="CourseDescription"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="ProgramId" class="form-label">
+                    Academic Program
+                </label>
+
+                <select asp-for="ProgramId"
+                        asp-items="ViewBag.Programs"
+                        class="form-select">
+
+                    <option value="">-- Select Academic Program --</option>
+
+                </select>
+
+                <span asp-validation-for="ProgramId"
+                      class="text-danger"></span>
+            </div>
+
+            <hr />
+
+            <button type="submit" class="btn btn-primary">
+                Save Changes
+            </button>
+
+            <a asp-area="Admin"
+               asp-controller="CourseManagement"
+               asp-action="Index"
+               class="btn btn-secondary">
+                Cancel
+            </a>
+
+        </form>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

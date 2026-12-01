@@ -4,77 +4,114 @@
     ViewData["Title"] = "News & Happenings";
 }
 
-<div class="news-page">
+<div class="announcement-page">
 
-    <div class="news-heading">
+    <!-- PAGE HEADER -->
+    <div class="announcement-page-header">
 
-        <div class="news-breadcrumb">
-            <a href="/">Rockford.edu</a> / Student Portal / News & Happenings
-        </div>
+        <div>
 
-        <div class="news-heading-top">
-            <div>
-                <h1>News & Happenings</h1>
+            <!-- BREADCRUMB -->
+            <div class="blog-breadcrumb">
 
-                <p>
-                    Stay up to date with the latest campus news,
-                    announcements, and happenings.
-                </p>
+                <a asp-controller="Home"
+                   asp-action="Index">
+                    Rockford.edu
+                </a>
+               / News & Happenings
+
             </div>
 
-            <a href="/NewsHappenings/NewsHappeningsForm" class="news-submit-button">
-                + Submit News Item
-            </a>
+            <h1>News & Happenings</h1>
+
+            <p>
+                Stay up to date with the latest campus news,
+                announcements, and happenings.
+            </p>
+
         </div>
+
+        <!-- SUBMIT NEWS BUTTON -->
+        <a asp-controller="NewsHappenings"
+           asp-action="Create"
+           class="announcement-submit-button">
+            + Submit News Item
+        </a>
 
     </div>
 
-    <div class="news-list">
+    <!-- NEWS LIST -->
+    <div class="announcement-list">
 
-        @if (Model.Any())
+        @if (Model != null && Model.Any())
         {
-            foreach (var item in Model)
+            @foreach (var item in Model)
             {
-                <article class="news-card">
+                <article class="announcement">
 
-                    @if (!string.IsNullOrEmpty(item.NewsImagePath))
+                    <!-- NEWS IMAGE -->
+                    @if (!string.IsNullOrWhiteSpace(item.NewsImagePath))
                     {
                         <img src="@item.NewsImagePath"
                              alt="@item.Title"
                              class="news-image" />
                     }
 
+                    <!-- NEWS CONTENT -->
                     <div class="news-content">
 
+                        <!-- PUBLISHED DATE -->
                         @if (item.PublishedDate.HasValue)
                         {
-                            <span class="news-date">
-                                @item.PublishedDate.Value.ToString("MMMM dd, yyyy")
-                            </span>
+                            <div class="announcement-date">
+
+                                <span>
+                                    Published:
+                                    @item.PublishedDate.Value.ToString("MMMM dd, yyyy")
+                                </span>
+
+                            </div>
                         }
 
-                        <h2>
+                        <!-- NEWS TITLE -->
+                        <h3>
                             <a asp-controller="NewsHappenings"
                                asp-action="Details"
-                               asp-route-id="@item.NewsId"> @item.Title
+                               asp-route-id="@item.NewsId">
+                                @item.Title
                             </a>
-                        </h2>
+                        </h3>
 
-                        <p>@item.Content</p>
+                        <!-- NEWS DESCRIPTION -->
+                        <p>
+                            @item.Content
+                        </p>
 
+                        <!-- READ MORE -->
                         <a asp-controller="NewsHappenings"
                            asp-action="Details"
                            asp-route-id="@item.NewsId"
-                           class="news-read-more"> Read More →
+                           class="blog-read-more">
+                            Read More →
                         </a>
 
                     </div>
+
                 </article>
             }
         }
         else
         {
-            <p>There are currently no news articles available.</p>
+            <div class="announcement-empty">
+
+                <h3>No News & Happenings Available</h3>
+
+                <p>
+                    There are currently no published news articles.
+                    Please check back later.
+                </p>
+
+            </div>
         }
 
     </div>

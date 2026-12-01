@@ -4,87 +4,93 @@
     ViewData["Title"] = "Campus Blog";
 }
 
-<div class="blog-page">
+<div class="announcement-page">
 
-    <!-- PAGE TITLE -->
-    <div class="blog-heading">
+    <div class="blog-breadcrumb">
+        <a asp-controller="Home" asp-action="Index">
+            Rockford.edu
+        </a>
+        / Campus Blog
+    </div>
 
-        <div class="blog-breadcrumb">
-            <a asp-controller="Home" asp-action="Index">
-                Rockford.edu
-            </a>
-            / Portal / Campus Blog
+    <!-- PAGE HEADER -->
+    <div class="announcement-page-header">
+
+        <div>
+            <h1>Campus Blog</h1>
+
+            <p>
+                Read the latest stories, updates, and happenings
+                from the Rockford University community.
+            </p>
         </div>
-
-        <h1>Campus Blog</h1>
 
     </div>
 
     <!-- BLOG POSTS -->
-    <div class="blog-list">
+    <div class="announcement-list">
 
-        @if (Model.Any())
+        @if (Model != null && Model.Any())
         {
-            foreach (var blog in Model)
+            @foreach (var blog in Model)
             {
-                <article class="blog-post">
+                <div class="announcement">
 
-                    <!-- PUBLISHED DATE -->
-                    <div class="blog-date">
+                    <!-- BLOG DATE -->
+                    <div class="announcement-date">
 
                         @if (blog.PublishedDate.HasValue)
                         {
-                            <span class="blog-month">
-                                @blog.PublishedDate.Value.ToString("MMM")
-                            </span>
-
-                            <span class="blog-year">
-                                @blog.PublishedDate.Value.ToString("yyyy")
-                            </span>
-
-                            <span class="blog-day">
-                                @blog.PublishedDate.Value.ToString("dd")
+                            <span>
+                                Published:
+                                @blog.PublishedDate.Value.ToString("MMMM dd, yyyy")
                             </span>
                         }
 
                     </div>
 
-                    <!-- POST CONTENT -->
-                    <div class="blog-content">
-
-                        <h2>
-                            <a asp-controller="Blog"
-                               asp-action="Details"
-                               asp-route-id="@blog.BlogId">
-                                @blog.Title
-                            </a>
-                        </h2>
-
-                        @if (!string.IsNullOrEmpty(blog.ImageUrl))
-                        {
-                            <img src="@blog.ImageUrl"
-                                 alt="@blog.Title"
-                                 class="blog-image" />
-                        }
-
-                        <p class="blog-preview">
-                            @blog.Content
-                        </p>
-
+                    <!-- BLOG CONTENT -->
+                    <h3>
                         <a asp-controller="Blog"
                            asp-action="Details"
-                           asp-route-id="@blog.BlogId"
-                           class="blog-read-more">Read More →
+                           asp-route-id="@blog.BlogId">
+                            @blog.Title
                         </a>
+                    </h3>
 
-                    </div>
+                    @if (!string.IsNullOrWhiteSpace(blog.ImageUrl))
+                    {
+                        <img src="@blog.ImageUrl"
+                             alt="@blog.Title"
+                             class="blog-image" />
+                    }
 
-                </article>
+                    <p>
+                        @blog.Content
+                    </p>
+
+                    <a asp-controller="Blog"
+                       asp-action="Details"
+                       asp-route-id="@blog.BlogId"
+                       class="blog-read-more">
+                        Read More →
+                    </a>
+
+                </div>
             }
         }
         else
         {
-            <p>No blog posts are currently available.</p>
+            <div class="announcement-empty">
+
+                <h3>No Blog Posts Available</h3>
+
+                <p>
+                    There are currently no published blog posts.
+                    Please check back later.
+                </p>
+
+            </div>
         }
 
     </div>

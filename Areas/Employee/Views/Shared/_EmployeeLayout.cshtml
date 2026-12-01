@@ -1,0 +1,139 @@
+@{
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Employee Portal | Rockford University</title>
+
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/student.css" asp-append-version="true" />
+
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body>
+
+    <header class="portal-header">
+        <div class="portal-header-left">
+            <button type="button"
+                    class="menu-toggle"
+                    id="employeeMenuToggle"
+                    aria-label="Toggle navigation">
+                ☰
+            </button>
+
+            <a asp-controller="EmployeeHome"
+               asp-action="Index"
+               class="portal-logo">
+                Rockford University
+            </a>
+        </div>
+
+        <div class="portal-header-right">
+            <span class="portal-name">EMPLOYEE PORTAL</span>
+
+            <span class="portal-welcome">
+                Welcome, @(User.Identity?.Name ?? "Employee")
+            </span>
+
+            <form asp-controller="Account"
+                  asp-action="Logout"
+                  method="post">
+                @Html.AntiForgeryToken()
+                <button type="submit" class="portal-logout-button">
+                    Logout
+                </button>
+            </form>
+        </div>
+    </header>
+
+    <div class="portal-layout">
+
+        <aside class="portal-sidebar">
+            <nav class="portal-sidebar-nav" id="employeeSidebarLinks">
+
+                <a asp-area="Employee"
+                   asp-controller="EmployeeDashboard"
+                   asp-action="Index"
+                   class="@(currentController == "EmployeeDashboard" ? "active" : "")">
+                    Dashboard
+                </a>
+
+                <a asp-area="Employee"
+                   asp-controller="EmployeeHome"
+                   asp-action="Index"
+                   class="@(currentController == "EmployeeHome" ? "active" : "")">
+                    Home
+                </a>
+
+                <a asp-area="Employee"
+                   asp-controller="Employee"
+                   asp-action="Profile"
+                   class="@(currentController == "Employee" ? "active" : "")">
+                    Profile
+                </a>
+
+                <a asp-area="Employee"
+                   asp-controller="Department"
+                   asp-action="Index"
+                   class="@(currentController == "Department" ? "active" : "")">
+                    Department
+                </a>
+
+                <hr />
+
+                <a asp-area=""
+                   asp-controller="Announcement"
+                   asp-action="Index">
+                    Announcements
+                </a>
+
+                <a asp-area=""
+                   asp-controller="Event"
+                   asp-action="Index">
+                    Upcoming Events
+                </a>
+
+                <a asp-area=""
+                   asp-controller="NewsHappenings"
+                   asp-action="Index">
+                    News &amp; Happenings
+                </a>
+
+                <a asp-area=""
+                   asp-controller="Blog"
+                   asp-action="Index">
+                    Blog
+                </a>
+
+            </nav>
+        </aside>
+
+        <main class="portal-main-content">
+            @RenderBody()
+        </main>
+
+    </div>
+
+    <footer class="portal-footer">
+        <p>&copy; @DateTime.Now.Year Rockford University</p>
+    </footer>
+
+    <script>
+        const menuToggle = document.getElementById("employeeMenuToggle");
+        const sidebarLinks = document.getElementById("employeeSidebarLinks");
+
+        if (menuToggle && sidebarLinks) {
+            menuToggle.addEventListener("click", function () {
+                sidebarLinks.classList.toggle("show");
+            });
+        }
+    </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

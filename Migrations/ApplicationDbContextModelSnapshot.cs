@@ -273,9 +273,6 @@ namespace RU_ASP_Semester_Project.Migrations
                     b.Property<string>("PhoneNumber")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("nameof(AdminId)")
-                        .HasColumnType("nvarchar(max)");
-
                     b.HasKey("AdminId");
 
                     b.ToTable("Admins");
@@ -452,14 +449,36 @@ namespace RU_ASP_Semester_Project.Migrations
                     b.Property<string>("Program")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("nameof(EmployeeId)")
-                        .HasColumnType("nvarchar(max)");
-
                     b.HasKey("EmployeeId");
 
                     b.HasIndex("DepartmentId");
 
                     b.ToTable("Employees");
+                });
+
+            modelBuilder.Entity("RU_ASP_Semester_Project.Models.Enrollment", b =>
+                {
+                    b.Property<int>("EnrollmentId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("EnrollmentId"));
+
+                    b.Property<int>("CourseId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("StudentId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("EnrollmentId");
+
+                    b.HasIndex("CourseId");
+
+                    b.HasIndex("StudentId", "CourseId")
+                        .IsUnique();
+
+                    b.ToTable("Enrollments");
                 });
 
             modelBuilder.Entity("RU_ASP_Semester_Project.Models.Event", b =>
@@ -504,6 +523,9 @@ namespace RU_ASP_Semester_Project.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<DateTime?>("ExpirationDate")
+                        .HasColumnType("datetime2");
+
                     b.Property<string>("ExternalWebsite")
                         .HasColumnType("nvarchar(max)");
 
@@ -545,6 +567,39 @@ namespace RU_ASP_Semester_Project.Migrations
                     b.HasIndex("LocationId");
 
                     b.ToTable("Events");
+                });
+
+            modelBuilder.Entity("RU_ASP_Semester_Project.Models.Grade", b =>
+                {
+                    b.Property<int>("GradeId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("GradeId"));
+
+                    b.Property<int>("CourseId")
+                        .HasColumnType("int");
+
+                    b.Property<decimal?>("GradePoints")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<string>("LetterGrade")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<decimal?>("NumericGrade")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<string>("StudentId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("GradeId");
+
+                    b.HasIndex("CourseId");
+
+                    b.HasIndex("StudentId");
+
+                    b.ToTable("Grades");
                 });
 
             modelBuilder.Entity("RU_ASP_Semester_Project.Models.Location", b =>
@@ -598,6 +653,9 @@ namespace RU_ASP_Semester_Project.Migrations
 
                     b.Property<string>("Content")
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("ExpirationDate")
+                        .HasColumnType("datetime2");
 
                     b.Property<bool>("IsPublished")
                         .HasColumnType("bit");
@@ -677,9 +735,6 @@ namespace RU_ASP_Semester_Project.Migrations
 
                     b.Property<int?>("ProgramId")
                         .HasColumnType("int");
-
-                    b.Property<string>("nameof(StudentId)")
-                        .HasColumnType("nvarchar(max)");
 
                     b.HasKey("StudentId");
 
@@ -778,6 +833,25 @@ namespace RU_ASP_Semester_Project.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("RU_ASP_Semester_Project.Models.Enrollment", b =>
+                {
+                    b.HasOne("RU_ASP_Semester_Project.Models.Course", "Course")
+                        .WithMany()
+                        .HasForeignKey("CourseId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("RU_ASP_Semester_Project.Models.Student", "Student")
+                        .WithMany()
+                        .HasForeignKey("StudentId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Course");
+
+                    b.Navigation("Student");
+                });
+
             modelBuilder.Entity("RU_ASP_Semester_Project.Models.Event", b =>
                 {
                     b.HasOne("RU_ASP_Semester_Project.Models.Department", "EventDepartment")
@@ -793,6 +867,25 @@ namespace RU_ASP_Semester_Project.Migrations
                     b.Navigation("EventDepartment");
 
                     b.Navigation("EventLocation");
+                });
+
+            modelBuilder.Entity("RU_ASP_Semester_Project.Models.Grade", b =>
+                {
+                    b.HasOne("RU_ASP_Semester_Project.Models.Course", "Course")
+                        .WithMany()
+                        .HasForeignKey("CourseId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("RU_ASP_Semester_Project.Models.Student", "Student")
+                        .WithMany()
+                        .HasForeignKey("StudentId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Course");
+
+                    b.Navigation("Student");
                 });
 
             modelBuilder.Entity("RU_ASP_Semester_Project.Models.Program", b =>

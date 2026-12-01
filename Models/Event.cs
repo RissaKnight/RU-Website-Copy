@@ -48,6 +48,7 @@
 
         //Publish info
         public DateTime? PublishedDate { get; set; }
+        public DateTime? ExpirationDate { get; set; }
 
         //Pending(Default), Published, Rejected
         public string? Status { get; set; } = "Pending";

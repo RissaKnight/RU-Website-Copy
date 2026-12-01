@@ -1,0 +1,109 @@
+﻿@model RU_ASP_Semester_Project.Models.Announcement
+
+@{
+    ViewData["Title"] = "Review Announcement";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+
+    bool isExpired = Model.ExpirationDate.HasValue &&
+                     Model.ExpirationDate.Value.Date < DateTime.Today;
+}
+
+<div class="admin-announcement-page">
+
+    <a asp-area="Admin"
+       asp-controller="AnnouncementManagement"
+       asp-action="Index">
+        ← Back to Pending Announcements
+    </a>
+
+    <h1>Review Announcement</h1>
+
+    <div class="admin-announcement-card">
+
+        <h2>@Model.Title</h2>
+
+        <div class="admin-announcement-details">
+
+            <p>
+                Submitted By: @Model.SubmittedBy
+            </p>
+
+            <p>
+                Submitted Date:
+                @Model.SubmittedDate?.ToString("MMMM dd, yyyy")
+            </p>
+
+            <p>
+                Expiration Date:
+                @(Model.ExpirationDate?.ToString("MMMM dd, yyyy") ?? "Not specified")
+            </p>
+
+            <p>
+                Expiration Status:
+
+                @if (isExpired)
+                {
+                    <strong class="text-danger">Expired</strong>
+                }
+                else
+                {
+                    <strong class="text-success">Active</strong>
+                }
+            </p>
+
+        </div>
+
+        <hr />
+
+        <h3>Announcement Details</h3>
+
+        <p>@Model.Content</p>
+
+        <div class="admin-announcement-actions">
+
+            <a asp-area="Admin"
+               asp-controller="AnnouncementManagement"
+               asp-action="Edit"
+               asp-route-id="@Model.AnnouncementId">
+                Edit Announcement
+            </a>
+
+            <form asp-area="Admin"
+                  asp-controller="AnnouncementManagement"
+                  asp-action="Approve"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <input type="hidden"
+                       name="id"
+                       value="@Model.AnnouncementId" />
+
+                <button type="submit">
+                    Approve
+                </button>
+
+            </form>
+
+            <form asp-area="Admin"
+                  asp-controller="AnnouncementManagement"
+                  asp-action="Reject"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <input type="hidden"
+                       name="id"
+                       value="@Model.AnnouncementId" />
+
+                <button type="submit">
+                    Reject
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>

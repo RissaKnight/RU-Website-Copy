@@ -1,0 +1,84 @@
+﻿@model RU_ASP_Semester_Project.Models.Student
+
+@{
+    ViewData["Title"] = "Student Details";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="admin-page">
+
+    <div class="admin-page-header">
+        <h1>Student Details</h1>
+        <p>View complete student information.</p>
+    </div>
+
+    <div class="admin-section">
+
+        <h2>Student Information</h2>
+
+        <table class="table table-bordered">
+
+            <tr>
+                <th>Student ID</th>
+                <td>@Model.StudentId</td>
+            </tr>
+
+            <tr>
+                <th>First Name</th>
+                <td>@Model.FirstName</td>
+            </tr>
+
+            <tr>
+                <th>Last Name</th>
+                <td>@Model.LastName</td>
+            </tr>
+
+            <tr>
+                <th>Date of Birth</th>
+                <td>@Model.DateOfBirth.ToString("MM/dd/yyyy")</td>
+            </tr>
+
+            <tr>
+                <th>Email</th>
+                <td>@Model.Email</td>
+            </tr>
+
+            <tr>
+                <th>Phone Number</th>
+                <td>@Model.PhoneNumber</td>
+            </tr>
+
+            <tr>
+                <th>Academic Program</th>
+                <td>@(Model.Program?.ProgramName ?? "Not Assigned")</td>
+            </tr>
+
+            <tr>
+                <th>Department</th>
+                <td>@(Model.Program?.Department?.DepartmentName ?? "Not Assigned")</td>
+            </tr>
+
+        </table>
+
+        <div class="mt-4">
+
+            <a asp-area="Admin"
+               asp-controller="StudentManagement"
+               asp-action="Edit"
+               asp-route-id="@Model.StudentId"
+               class="btn btn-primary">
+                Edit Student
+            </a>
+
+            <a asp-area="Admin"
+               asp-controller="StudentManagement"
+               asp-action="Index"
+               class="btn btn-secondary">
+                Back to Students
+            </a>
+
+        </div>
+
+    </div>
+
+</div>

@@ -1,7 +1,7 @@
 ﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using RU_ASP_Semester_Project.Models;
-
+using RU_ASP_Semester_Project.ViewModels;
 namespace RU_ASP_Semester_Project.Data
 {
     public class DbInitializer
@@ -154,6 +154,37 @@ namespace RU_ASP_Semester_Project.Data
                     ProgramId = null
                 });
             }
+            // Add sample academic programs if they do not already exist
+            var department = await context.Departments
+                .OrderBy(d => d.DepartmentId)
+                .FirstOrDefaultAsync();
+
+            if (department != null)
+            {
+                var programNames = new[]
+                {
+        "Computer Science",
+        "Nursing",
+        "Education",
+        "English",
+        "Mathematics"
+    };
+
+                foreach (var programName in programNames)
+                {
+                    if (!await context.Programs.AnyAsync(p => p.ProgramName == programName))
+                    {
+                        context.Programs.Add(new RU_ASP_Semester_Project.Models.Program
+                        {
+                            ProgramId = 0,
+                            ProgramName = programName,
+                            ProgramDescription = programName + " program",
+                            DepartmentId = department.DepartmentId
+                        });
+                    }
+                }
+            }
+
 
             //save changes to db
             await context.SaveChangesAsync();

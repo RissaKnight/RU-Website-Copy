@@ -1,0 +1,101 @@
+﻿@model IEnumerable<RU_ASP_Semester_Project.Models.Announcement>
+
+@{
+    ViewData["Title"] = "Approved Announcements";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+
+}
+
+<div class="admin-announcement-page">
+
+    <h1>Approved Announcements</h1>
+
+    <p>
+        These announcements have been approved and are waiting to be published.
+    </p>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Success"]
+        </div>
+    }
+
+    <div class="admin-announcement-links">
+
+        <a asp-area="Admin"
+           asp-controller="AnnouncementManagement"
+           asp-action="Create">
+            + Create Announcement
+        </a>
+
+        <a asp-area="Admin"
+           asp-controller="AnnouncementManagement"
+           asp-action="Index">
+            View Pending Announcements
+        </a>
+
+    </div>
+
+    @if (Model != null && Model.Any())
+    {
+        @foreach (var announcement in Model)
+        {
+            <div class="admin-announcement-card">
+
+                <h3>@announcement.Title</h3>
+
+                <p>@announcement.Content</p>
+
+                <div class="admin-announcement-details">
+
+                    <p>
+                        Submitted By: @announcement.SubmittedBy
+                    </p>
+
+                    <p>
+                        Approved By: @announcement.ApprovedBy
+                    </p>
+
+                    <p>
+                        Approved Date:
+                        @announcement.ApprovedDate?.ToString("MMMM dd, yyyy")
+                    </p>
+
+                </div>
+
+                <div class="admin-announcement-actions">
+
+                    <form asp-area="Admin"
+                          asp-controller="AnnouncementManagement"
+                          asp-action="Publish"
+                          method="post">
+
+                        @Html.AntiForgeryToken()
+
+                        <input type="hidden"
+                               name="id"
+                               value="@announcement.AnnouncementId" />
+
+                        <button type="submit">
+                            Publish Announcement
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+        }
+    }
+    else
+    {
+        <div class="admin-announcement-empty">
+            <h3>No Approved Announcements</h3>
+            <p>
+                There are currently no approved announcements waiting to be published.
+            </p>
+        </div>
+    }
+
+</div>

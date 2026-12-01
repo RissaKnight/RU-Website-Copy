@@ -1,0 +1,58 @@
+﻿@model IEnumerable<RU_ASP_Semester_Project.Models.News>
+
+@{
+    ViewData["Title"] = "Published News";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+
+}
+
+<div class="admin-news-page">
+
+    <h1>Published News</h1>
+
+    <p>View news articles that have been approved and published.</p>
+
+    @if (Model != null && Model.Any())
+    {
+        <table class="table">
+
+            <thead>
+                <tr>
+                    <th>News Title</th>
+                    <th>Author</th>
+                    <th>Approved By</th>
+                    <th>Published Date</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.Title</td>
+                        <td>@item.Author</td>
+                        <td>@item.ApprovedBy</td>
+                        <td>
+                            @item.PublishedDate?.ToString("MMMM dd, yyyy")
+                        </td>
+                        <td>
+                            <a asp-area="Admin"
+                               asp-controller="NewsManagement"
+                               asp-action="Details"
+                               asp-route-id="@item.NewsId">
+                                View Details
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+
+        </table>
+    }
+    else
+    {
+        <p>There are currently no published news articles.</p>
+    }
+
+</div>
