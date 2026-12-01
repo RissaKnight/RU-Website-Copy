@@ -12,11 +12,16 @@ TEST DATA FOR LOGIN DUMMY ACCOUNTS
 Student
 Username student
 Password Student123!
+Test Student(Has Courses Attached)
+Username brooks.carissa@yahoo.com
+Password Carissa123!
 
 Employee
 Username employee
 Password Employee123!
-
+Test Employee
+Username TestEmployee1@gmail.com  
+Password TestEmployee123!
 Admin
 Username admin
 Password Admin123!
